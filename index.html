@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <title>꿀렁카우</title>
 <meta name="description" content="날마다 이름을 적고, 친구와 그룹을 만들어 서로의 캘린더에 놀러 가는 달력">
-<meta name="version" content="2027.01.01-2106"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
+<meta name="version" content="2027.01.01-2111"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="꿀렁카우">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
@@ -100,8 +100,9 @@ h2{font-size:52px;line-height:1;margin:0}h2 small{font-size:17px;color:var(--dim
 .when{display:flex;align-items:center}.when b{font-weight:400;font-size:19px;white-space:nowrap}.when button{min-width:44px;height:44px;border-radius:22px;display:grid;place-items:center}.when svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.when>span{display:flex;margin-left:auto;padding:4px;border-radius:26px;background:var(--field)}.part .podium{width:100%;padding:10px 0 0}.part .ranks{width:100%;padding:4px 0}
 #talk{height:max(220px,calc(100dvh - 370px));overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:26px;background:var(--field)}#talk:empty::after{content:"첫 말을 걸어 보세요";margin:auto;color:var(--dim)}#talk h3{margin:12px auto 6px;font-weight:400;font-size:14px;color:var(--dim)}#talk .old{align-self:center;min-height:44px;padding:0 16px;color:var(--dim);font-size:15px}
 .say{display:grid;justify-items:start;max-width:84%;align-self:flex-start}.say.me{align-self:flex-end;justify-items:end}.say small{font-size:14px;color:var(--dim);margin:6px 8px 2px}.say p{margin:0;min-width:0;padding:9px 15px;border-radius:20px;background:var(--line);color:var(--ink);font-size:17px;line-height:1.4;overflow-wrap:anywhere;word-break:keep-all;white-space:pre-wrap}.say.me p{background:var(--pop);color:#1b1a18}.say>div{display:flex;align-items:flex-end;gap:2px}.say.me>div{flex-direction:row-reverse}.say time{font-size:12px;color:var(--dim);padding:0 5px 3px;white-space:nowrap;flex:none}.say button{min-width:32px;height:38px;color:var(--dim);font-size:13px;flex:none}
-#talkF{flex-wrap:nowrap}#talkF input{flex:1;min-width:0}#talkF button{flex:none}
-#pics h2{font-size:18px;font-weight:400;margin:14px 2px 8px}#pics h2:first-child{margin-top:0}#pics h2 small{color:var(--dim);font-size:14px;margin-left:8px}#pics>div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#pics button{aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--field)}#pics img{display:block;width:100%;height:100%;object-fit:cover;color:transparent}#pics:empty::after{content:"아직 올린 사진이 없습니다";color:var(--dim)}#by{margin:12px 0 0;text-align:center;color:var(--dim)}#by:empty{display:none}
+#talkF,#linkF{flex-wrap:nowrap}#talkF input,#linkF input{flex:1;min-width:0}#talkF button,#linkF button{flex:none}
+#pics h2{font-size:18px;font-weight:400;margin:14px 2px 8px}#pics h2:first-child{margin-top:0}#pics h2 small{color:var(--dim);font-size:14px;margin-left:8px}#pics .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#pics .shots button{aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--field)}#pics .shots img{display:block;width:100%;height:100%;object-fit:cover;color:transparent}#pics ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}#pics li{display:flex;align-items:center;border-radius:22px;background:var(--field)}#pics li a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 14px 8px 8px;color:inherit;text-decoration:none}#pics li img,#pics li svg{flex:none;width:84px;height:48px;border-radius:14px;object-fit:cover;background:var(--line)}#pics li svg{width:48px;padding:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}#pics li span{display:grid;min-width:0;overflow-wrap:anywhere;line-height:1.3}#pics li small{font-size:14px;color:var(--dim)}#pics li button{width:44px;height:44px;flex:none;color:var(--dim)}
+#pics:empty::after{content:"아직 모인 자료가 없습니다";color:var(--dim)}#by{margin:12px 0 0;text-align:center;color:var(--dim)}#by:empty{display:none}
 #tabs{display:flex;flex-wrap:wrap;gap:8px}#tabs button{height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tabs [aria-pressed=true]{background:var(--pop);color:#1b1a18;border-color:var(--pop)}
 #people{list-style:none;margin:0;padding:0;display:grid;gap:8px}#people li{display:flex;align-items:center;background:var(--field);border-radius:28px;padding-right:6px}
 #people .go{flex:1;display:flex;align-items:center;gap:12px;min-height:76px;padding:8px 8px 8px 14px;text-align:left;border-radius:28px}#people .go svg{width:72px;height:52px;flex:none}#people span{display:grid;overflow-wrap:anywhere;font-size:19px;line-height:1.3}#people small{font-size:14px;color:var(--dim)}
@@ -143,7 +144,7 @@ header>div,main{max-width:none}main{padding:12px 24px 14px}#grid{grid-template-r
 <div id="w-names" class="part" hidden><div class="when"><button id="gPrev" aria-label="이전"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><b id="gWhen"></b><button id="gNext" aria-label="다음"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button><span><button id="gM">월</button><button id="gY">년</button></span></div>
 <ol id="gTop" class="podium"></ol><ol id="gRest" class="ranks"></ol><p id="gNone" class="none">이때는 아무도 이름을 적지 않았습니다</p></div>
 <div id="w-talk" class="part" hidden><div id="talk" role="log" aria-label="채팅" tabindex="0"></div><form id="talkF"><input id="word" aria-label="보낼 말" placeholder="하고 싶은 말" autocomplete="off" maxlength="500" enterkeyhint="send"><button class="big">보내기</button></form></div>
-<div id="w-pics" class="part" hidden><button class="big" id="addPics">사진 올리기</button><p>그룹 사람 모두가 봅니다. 올린 날짜별로 정리되고, 지우기 전까지 남아 있습니다.</p><div id="pics"></div><button class="thin" id="morePics" hidden>지난 사진 더 보기</button></div></div>
+<div id="w-pics" class="part" hidden><button class="big" id="addPics">사진 올리기</button><form id="linkF"><input id="link" aria-label="영상이나 링크" placeholder="이름과 영상 링크" autocomplete="off" maxlength="500"><button class="big">추가</button></form><p>그룹 사람들이 캘린더와 채팅에 넣은 사진, 영상, 링크도 여기에 모입니다.</p><div id="pics"></div><button class="thin" id="morePics" hidden>지난 자료 더 보기</button></div></div>
 <div id="join" class="page" style="padding:0;margin:0;width:100%"><p>그룹에 들어가면 <b style="color:var(--ink);font-weight:400">내 캘린더에 적은 이름과 링크, 사진이 모두</b> 그룹 사람들에게 보입니다. 고치거나 지우는 것은 나만 할 수 있습니다.</p>
 <h2>초대 코드로 들어가기</h2><form id="joinF"><input id="jcode" aria-label="초대 코드" placeholder="초대 코드 8자" autocomplete="off" autocapitalize="characters" maxlength="12" required><button class="big">들어가기</button></form>
 <h2>새 그룹 만들기</h2><form id="makeF"><input id="gname" aria-label="그룹 이름" placeholder="그룹 이름" autocomplete="off" maxlength="20" required><button class="big">만들기</button></form></div>
@@ -162,6 +163,7 @@ header>div,main{max-width:none}main{padding:12px 24px 14px}#grid{grid-template-r
 const $=id=>document.getElementById(id), URLS=/(?:https?:\/\/|www\.)\S+|\b(?:[a-z0-9-]+\.)+(?:com|net|org|kr|me|be|io|ai|tv|gg|app|shop|link)\b(?:\/\S*)?/gi;
 // 사진은 저장소에 두고 줄 끝에 {사진:번호} 로 이어 둔다. 화면에 이름을 쓸 때는 늘 plain 으로 떼어 낸다
 const PIC=/\s*\{사진:([0-9a-f-]{36})\}/, plain=l=>l.replace(PIC,'').replace(URLS,'').trim(), picOf=l=>PIC.exec(l)?.[1], spot=(id,small)=>`${(guest||me).id}/${id}${small?'_s':''}.jpg`;
+const linksOf=l=>(l.replace(PIC,'').match(URLS)||[]).map(u=>/^https?:/i.test(u)?u:'https://'+u), host=u=>u.replace(/^https?:\/\/(www\.)?/i,'').split(/[/?#]/)[0];
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 // 저장이 끝나지 않은 기록은 화면이 닫혀도 남도록 기기에 들고 있는다
 // shortcut: 못 보낸 기록은 나중에 보내며 덮어쓴다, 두 기기에서 같은 날을 동시에 고치게 되면 버전 비교로 바꾼다
@@ -326,7 +328,7 @@ function list(){
   pet();
   $('list').replaceChildren(...lines().map((line,i)=>{
     const li=document.createElement('li'), box=document.createElement('div'), x=document.createElement('button');
-    const urls=(line.match(URLS)||[]).map(u=>/^https?:/i.test(u)?u:'https://'+u), host=u=>u.replace(/^https?:\/\/(www\.)?/i,'').split(/[/?#]/)[0];
+    const urls=linksOf(line);
     const bare=plain(line), pic=picOf(line); let tag=bare;
     if(guest)tag=bare||'이름없음'; else if(urls.length){ // 링크 줄은 이름을 그 자리에서 적고 고친다
       tag=document.createElement('input'); tag.value=bare; tag.placeholder='이름없음'; tag.autocomplete='off'; tag.enterKeyHint='done'; tag.disabled=!ready;
@@ -455,7 +457,7 @@ grid(); panel();
 const sb=supabase.createClient('https://aemouseuuixspfqhqppx.supabase.co','sb_publishable_WGdLcBBa4vPfMVSE6MwwgA_hynDGrRy');
 const ask=async q=>{const {data,error}=await q; if(error)throw error; return data};
 const show=id=>{for(const x of['home','run','board','crew','login','get','set','load'])$(x).hidden=x!==id; if(id!=='get')$('point').hidden=true; scrollTo(0,0)};
-const WHY={slow:'조금 천천히 보내 주세요',photo:'이 사진은 열 수 없습니다. 다른 사진으로 해 주세요',moved:'그 사이 이름이 바뀌어 사진을 붙이지 못했습니다. 다시 해 주세요',unsaved:'아직 저장 중인 것이 있습니다. 저장된 뒤 다시 눌러 주세요',no_group:'그런 초대 코드가 없습니다. 다시 확인해 주세요',too_many_groups:'그룹은 10개까지 들어갈 수 있습니다',group_full:'이 그룹은 30명이 꽉 찼습니다',
+const WHY={link:'링크 주소가 없습니다. 주소를 붙여 넣어 주세요',slow:'조금 천천히 보내 주세요',photo:'이 사진은 열 수 없습니다. 다른 사진으로 해 주세요',moved:'그 사이 이름이 바뀌어 사진을 붙이지 못했습니다. 다시 해 주세요',unsaved:'아직 저장 중인 것이 있습니다. 저장된 뒤 다시 눌러 주세요',no_group:'그런 초대 코드가 없습니다. 다시 확인해 주세요',too_many_groups:'그룹은 10개까지 들어갈 수 있습니다',group_full:'이 그룹은 30명이 꽉 찼습니다',
   handle:'아이디는 영어 소문자, 숫자, 밑줄로 3~20자입니다',nick:'별명은 1~12자로 적어 주세요',password:'비밀번호는 8자 이상으로, 쉬운 것은 피해 주세요',taken:'이미 있는 아이디입니다. 다른 아이디로 해 주세요',
   busy:'지금 가입이 몰립니다. 조금 뒤 다시 해 주세요',invalid_credentials:'아이디나 비밀번호가 맞지 않습니다'};
 const sorry=e=>{console.error(e);say(WHY[e?.code]||WHY[e?.message]||'연결하지 못했습니다. 잠시 뒤 다시 해 주세요',true);hush=setTimeout(say,4000,'')};
@@ -618,21 +620,42 @@ async function hear(){
 setInterval(hear,4000);
 $('talkF').onsubmit=e=>{e.preventDefault();const body=$('word').value.trim();if(!body)return;act($('talkF').lastChild,async()=>{await ask(sb.from('messages').insert({group_id:room.id,body}));if($('word').value.trim()===body)$('word').value='';$('word').focus();await hear();$('talk').scrollTop=$('talk').scrollHeight})};
 
-// 자료방. 올린 날짜별로 묶는다
+// 자료방. 여기 올린 것, 그룹 사람들의 캘린더, 채팅에 든 사진과 링크를 날짜별로 모은다
 let pics=[];
-const PAGE=60, pathOf=f=>`${f.group_id}/${f.id}`;
+const PAGE=60, pathOf=f=>`${f.group_id}/${f.id}`, FROM={file:'자료방',day:'캘린더',talk:'채팅'}, TUBE=/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:\S*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/i;
 function drawPics(){
-  const by=new Map(); for(const f of pics){const d=dayName(f.at);by.has(d)?by.get(d).push(f):by.set(d,[f])}
-  $('pics').replaceChildren(...[...by].flatMap(([d,fs])=>{const h=document.createElement('h2'),n=document.createElement('small'),box=document.createElement('div');h.textContent=d;n.textContent=fs.length+'장';h.append(n);
-    box.append(...fs.map(f=>{const b=document.createElement('button'),im=document.createElement('img'),who=names[f.user_id]||f.nick;im.alt=`${who}님이 올린 사진`;im.dataset.pic=`shared/${pathOf(f)}_s.jpg`;b.append(im);
-      b.onclick=()=>look3(`shared/${pathOf(f)}.jpg`,im.alt,`${who}님, ${d} ${clock(f.at)}`,f.user_id===me.id||boss?()=>{if(confirm('이 사진을 지울까요? 그룹 사람 모두에게서 사라집니다.'))act($('unpic'),async()=>{await ask(sbin().remove([pathOf(f)+'.jpg',pathOf(f)+'_s.jpg']));await ask(sb.from('files').delete().eq('id',f.id));pics=pics.filter(x=>x!==f);$('photo').close();drawPics()})}:null);
-      return b})); return [h,box]})); paint();
+  const by=new Map();
+  for(const f of pics){
+    const d=dayName(f.day?f.day+'T12:00':f.at), who=names[f.user_id]||f.nick, from=`${who}님, ${FROM[f.kind]}`, mine=f.kind==='file'&&(f.user_id===me.id||boss);
+    const gone=files=>async()=>{if(files)await ask(sbin().remove([pathOf(f)+'.jpg',pathOf(f)+'_s.jpg']));await ask(sb.from('files').delete().eq('id',f.id));pics=pics.filter(x=>x!==f);$('photo').close();drawPics()};
+    if(!by.has(d))by.set(d,{shots:[],links:[]}); const {shots,links}=by.get(d);
+    const shot=(path,name,del)=>{const b=document.createElement('button'),im=document.createElement('img');im.alt=`${name||who+'님이 올린'} 사진`;im.dataset.pic=path+'_s.jpg';b.append(im);
+      b.onclick=()=>look3(path+'.jpg',im.alt,`${name?name+' · ':''}${from}, ${d}`,del);shots.push(b)};
+    if(f.kind==='file'&&!f.body){shot('shared/'+pathOf(f),'',mine?()=>{if(confirm('이 사진을 지울까요? 그룹 사람 모두에게서 사라집니다.'))act($('unpic'),gone(true))}:null);continue}
+    for(const l of f.body.split('\n')){
+      const id=f.kind==='day'&&picOf(l); if(id)shot(`${f.user_id}/${id}`,plain(l));
+      for(const u of linksOf(l)){
+        const li=document.createElement('li'),a=document.createElement('a'),t=span('',f.kind==='talk'?host(u):plain(l)||host(u)),sm=document.createElement('small'),v=TUBE.exec(u)?.[1];
+        a.href=u;a.target='_blank';a.rel='noopener noreferrer';
+        if(v){const im=document.createElement('img');im.alt='';im.referrerPolicy='no-referrer';im.loading='lazy';im.src=`https://i.ytimg.com/vi/${v}/mqdefault.jpg`;a.append(im)}
+        else a.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg>');
+        sm.textContent=(t.textContent===host(u)?'':host(u)+' · ')+from; t.append(sm); a.append(t); li.append(a);
+        if(mine){const x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','지우기: '+(plain(l)||host(u)));x.onclick=()=>{if(confirm('이 링크를 지울까요? 그룹 사람 모두에게서 사라집니다.'))act(x,gone())};li.append(x)}
+        links.push(li)}
+    }
+  }
+  $('pics').replaceChildren(...[...by].filter(([,b])=>b.shots.length+b.links.length).flatMap(([d,{shots,links}])=>{
+    const h=document.createElement('h2'),n=document.createElement('small'),g=document.createElement('div'),u=document.createElement('ul');
+    h.textContent=d; n.textContent=[shots.length&&`사진 ${shots.length}`,links.length&&`링크 ${links.length}`].filter(Boolean).join(', '); h.append(n); g.className='shots'; g.append(...shots); u.append(...links);
+    return [h,...shots.length?[g]:[],...links.length?[u]:[]]})); paint();
 }
 async function openPics(more){
   const g=room.id, had=more?pics.length:0; if(!more&&$('pics').dataset.g!==g){pics=[];$('pics').replaceChildren();$('pics').dataset.g=g}
-  const d=await ask(sb.from('files').select('id,group_id,user_id,nick,at').eq('group_id',g).order('at',{ascending:false}).order('id').range(had,had+PAGE-1)); if(!still(g,'pics'))return;
-  const ids=new Set(d.map(f=>f.id)); pics=more?[...pics.filter(f=>!ids.has(f.id)),...d]:d; $('morePics').hidden=d.length<PAGE; drawPics();
+  const d=(await ask(sb.rpc('group_media',{p_group:g,p_skip:had}))).map(f=>({...f,group_id:g})); if(!still(g,'pics'))return;
+  const ids=new Set(d.map(f=>f.kind+f.id)); pics=more?[...pics.filter(f=>!ids.has(f.kind+f.id)),...d]:d; $('morePics').hidden=d.length<PAGE; drawPics();
 }
+$('linkF').onsubmit=e=>{e.preventDefault();const memo=$('link').value.trim();if(!memo)return;act($('linkF').lastChild,async()=>{if(!linksOf(memo).length)throw Error('link');
+  await ask(sb.from('files').insert({id:crypto.randomUUID(),group_id:room.id,memo}));$('link').value='';await openPics();done('링크를 넣었습니다')})};
 $('morePics').onclick=()=>act($('morePics'),()=>openPics(true));
 $('addPics').onclick=()=>{const g=room.id;choose(true,async files=>{let bad=0,why;
   for(const [i,file] of files.entries()){say(`사진 올리는 중 ${i+1}/${files.length}`);const id=crypto.randomUUID();
