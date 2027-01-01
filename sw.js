@@ -1,4 +1,4 @@
-// 채팅 알림만 맡는다. 화면 파일은 붙잡아 두지 않는다
+// 채팅 알림과 한 번 받은 사진만 맡는다. 화면 파일은 붙잡아 두지 않는다
 addEventListener('install',()=>skipWaiting());
 addEventListener('activate',e=>e.waitUntil(clients.claim()));
 const wins=()=>clients.matchAll({type:'window',includeUncontrolled:true});
@@ -21,3 +21,8 @@ addEventListener('notificationclick',e=>{e.notification.close();const g=e.notifi
   const c=(await wins())[0]; if(!c)return clients.openWindow(chat(g));
   await c.focus().catch(console.error); c.postMessage({go:g});
 })())});
+// 사진 주소는 한 시간마다 바뀌지만 사진은 그대로라서, 길 이름으로 폰에 담아 두고 서버에서 다시 받지 않는다
+addEventListener('fetch',e=>{const u=new URL(e.request.url); if(e.request.method!=='GET'||!/\.supabase\.co$/.test(u.host)||!/^\/storage\/v1\/object\/sign\/(photos|shared)\//.test(u.pathname))return;
+  e.respondWith((async()=>{const k=u.origin+u.pathname, c=await caches.open('pics').catch(()=>null), had=await c?.match(k); if(had)return had;
+    const r=await fetch(u.href,{mode:'cors',credentials:'omit'}); if(r.ok&&c)e.waitUntil(c.put(k,r.clone()).then(async()=>{const ks=await c.keys(); if(ks.length>600)await Promise.all(ks.slice(0,100).map(x=>c.delete(x)))}).catch(console.error));
+    return r})())});
