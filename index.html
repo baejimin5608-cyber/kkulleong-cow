@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <title>꿀렁카우</title>
 <meta name="description" content="날마다 이름을 적고, 친구와 그룹을 만들어 서로의 캘린더에 놀러 가는 달력">
-<meta name="version" content="2027.01.01-2153"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
+<meta name="version" content="2027.01.01-2155"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="꿀렁카우">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
@@ -115,7 +115,7 @@ h2{font-size:52px;line-height:1;margin:0}h2 small{font-size:17px;color:var(--dim
 #pics:empty::after{content:"아직 모인 자료가 없습니다";color:var(--dim)}#by{margin:12px 0 0;text-align:center;color:var(--dim)}#by:empty{display:none}
 #tabs{display:flex;flex-wrap:wrap;gap:8px}#tabs button{height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#tabs [aria-pressed=true]{background:var(--pop);color:#1b1a18;border-color:var(--pop)}
 #people{list-style:none;margin:0;padding:0;display:grid;gap:8px}#people li{display:flex;align-items:center;background:var(--field);border-radius:28px;padding-right:6px}
-#people .go{flex:1;display:flex;align-items:center;gap:12px;min-height:76px;padding:8px 8px 8px 14px;text-align:left;border-radius:28px}#people .go svg{width:72px;height:52px;flex:none}#people span{display:grid;overflow-wrap:anywhere;font-size:19px;line-height:1.3}#people small{font-size:14px;color:var(--dim)}
+#people .go{flex:1;display:flex;align-items:center;gap:12px;min-height:76px;padding:8px 8px 8px 14px;text-align:left;border-radius:28px}#people .go svg{width:72px;height:52px;flex:none}#people span{display:grid;overflow-wrap:anywhere;font-size:19px;line-height:1.3}#people b{font-weight:400;font-size:22px;white-space:nowrap;color:var(--pop)}#people small{font-size:14px;color:var(--dim)}
 .page form{display:flex;gap:8px;flex-wrap:wrap}.page input{flex:1 1 170px;height:52px;padding:0 18px;background:var(--field);border:1px solid var(--line);border-radius:26px}.page input::placeholder{color:var(--dim)}
 .big{height:52px;padding:0 22px;border-radius:26px;background:var(--pop);color:#1b1a18}.thin{height:46px;padding:0 18px;border-radius:23px;border:1px solid var(--line);font-size:15px}.page .thin{justify-self:start}.acts{display:flex;flex-wrap:wrap;gap:8px}
 #get{max-width:400px;text-align:center;padding-top:max(24px,7dvh)}#get h1{margin:0}#get .pic svg{width:190px;height:136px}#get .big,#get .thin{justify-self:center}#get .big{width:100%;height:68px;border-radius:34px;font-size:22px;display:flex;align-items:center;justify-content:center;gap:10px}#get .big svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#steps small{display:block;font-size:14px;color:var(--dim)}#point{position:fixed;right:26px;bottom:10px;animation:point .9s ease-in-out infinite alternate;pointer-events:none}#point svg{display:block;width:44px;height:44px;fill:none;stroke:var(--pop);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@keyframes point{to{transform:translateY(-12px)}}#steps{list-style:none;counter-reset:n;margin:6px 0;padding:0;display:grid;gap:8px;text-align:left}#steps li{counter-increment:n;display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 18px 10px 12px;border-radius:30px;background:var(--field);word-break:keep-all;line-height:1.35}#steps li::before{content:counter(n);flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--pop);color:#1b1a18}#steps svg{flex:none;width:26px;height:26px;margin-left:auto;fill:none;stroke:var(--pop);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -123,7 +123,7 @@ h2{font-size:52px;line-height:1;margin:0}h2 small{font-size:17px;color:var(--dim
 #state{position:fixed;z-index:3;left:50%;bottom:18px;translate:-50%;width:max-content;max-width:calc(100% - 28px);margin:0;padding:8px 18px;border-radius:22px;background:var(--ink);color:#1b1a18;font-size:15px;pointer-events:none}#state:empty{display:none}#state.bad{background:var(--sun)}
 :disabled{opacity:.5;cursor:default}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media(max-width:359px){h1{font-size:36px}header #rank,header #crewB{padding:0 11px;margin-right:4px}#prev,#next{min-width:34px}#years button{min-width:36px}#year{font-size:15px;white-space:nowrap}#now{padding:0 2px;min-width:36px}#streak{padding:0 4px;gap:2px}#streak svg{width:28px;height:20px}#streak small{display:none}#grid button{padding:1px 2px 0;line-height:17px;border-radius:13px}.n{right:3px;top:1px}.m{gap:1px;font-size:12px;line-height:15px}.today .d{background:none;color:var(--ink);padding:0 3px;text-decoration:underline 2px;text-underline-offset:2px}}
+@media(max-width:359px){#people b{font-size:18px}#people .go{gap:8px;padding-left:8px}#people .go svg{width:58px;height:42px}#people .thin{padding:0 10px}h1{font-size:36px}header #rank,header #crewB{padding:0 11px;margin-right:4px}#prev,#next{min-width:34px}#years button{min-width:36px}#year{font-size:15px;white-space:nowrap}#now{padding:0 2px;min-width:36px}#streak{padding:0 4px;gap:2px}#streak svg{width:28px;height:20px}#streak small{display:none}#grid button{padding:1px 2px 0;line-height:17px;border-radius:13px}.n{right:3px;top:1px}.m{gap:1px;font-size:12px;line-height:15px}.today .d{background:none;color:var(--ink);padding:0 3px;text-decoration:underline 2px;text-underline-offset:2px}}
 #home:not([hidden]),main,#cal{display:flex;flex-direction:column}#home{min-height:100dvh}main,#cal,#grid{flex:1}main{width:100%;padding-bottom:16px}
 #grid{grid-template-rows:repeat(6,minmax(88px,1fr));max-height:660px}@media(max-width:359px){#grid{grid-template-rows:repeat(6,minmax(76px,1fr))}}#grid button{aspect-ratio:auto}
 #card{display:none}#card.open{display:flex;flex-direction:column;position:fixed;z-index:2;left:14px;right:14px;top:max(10dvh,96px);max-height:calc(96dvh - max(10dvh,96px));max-width:440px;margin:auto;padding:20px 18px 18px;border:1px solid var(--line);border-radius:34px;background:color-mix(in srgb,var(--top) 70%,var(--bg));transform-origin:0 0;will-change:transform}
@@ -657,19 +657,27 @@ setInterval(()=>{if(!document.hidden)pull()},60000);
 const visitor=g=>{guest=g;mood='';document.body.classList.toggle('guest',!!g);$('visit').hidden=!g;$('whose').textContent=g?`${g.nick}님의 캘린더`:'';
   sel=new Date();month=new Date(sel.getFullYear(),sel.getMonth(),1);undoable();grid();panel()};
 let groups=[], room=null, folk=[], boss=false;
+// 그룹 사람들이 그 사이에 적은 날들. 한 번에 천 줄까지만 와서 나눠 받는다
+async function written(from,to){
+  const out=[]; for(let i=0;;i+=1000){const d=await ask(sb.from('days').select('user_id,day,memo').in('user_id',folk.map(p=>p.user_id)).gte('day',from).lte('day',to).order('day').order('user_id').range(i,i+999));
+    out.push(...d); if(d.length<1000)return out}
+}
 async function crew(pick){
   groups=await ask(sb.from('groups').select('id,name,code').order('name'));
   room=groups.find(g=>g.id===(pick??room?.id))||(pick===''?null:groups[0])||null;
   const people=folk=room?await ask(sb.rpc('group_board',{p_group:room.id,p_today:key(new Date())})):[];
   if(room)for(const p of await ask(sb.from('profiles').select('id,look').in('id',people.map(p=>p.user_id))))looks[p.id]=p.look;
+  // 이번 달 횟수. 많은 사람이 위로 온다
+  const d=new Date(), cnt={}; if(room)for(const x of await written(key(new Date(d.getFullYear(),d.getMonth(),1)),key(new Date(d.getFullYear(),d.getMonth()+1,0))))cnt[x.user_id]=[...tally(new Map(),x.memo).values()].reduce((a,b)=>a+b,cnt[x.user_id]||0);
+  people.sort((a,b)=>(cnt[b.user_id]||0)-(cnt[a.user_id]||0));
   const tab=(t,on,f)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',on);b.onclick=()=>act(b,f);return b};
   $('tabs').replaceChildren(...groups.map(g=>tab(g.name,g===room,()=>crew(g.id))),tab('+ 그룹 추가',!room,()=>crew('')));
   $('room').hidden=!room; $('join').hidden=!!room; 
   if(room)$('code').textContent=`초대 코드 ${room.code.slice(0,4)} ${room.code.slice(4)}`;
   boss=people.find(p=>p.head)?.user_id===me.id;
   $('people').replaceChildren(...people.map(p=>{
-    names[p.user_id]=p.nick; const mine=p.user_id===me.id, li=document.createElement('li'), b=document.createElement('button'), [m,face]=look(p.streak,p.gap);
-    b.className='go'; b.innerHTML=cow(m,{...face,crown:false,peek:1,skin:looks[p.user_id]}); const t=span('',p.nick+(mine?' (나)':'')), s=document.createElement('small');
+    names[p.user_id]=p.nick; const mine=p.user_id===me.id, li=document.createElement('li'), b=document.createElement('button'), c=cnt[p.user_id]||0, [m,face]=p.streak?pose(Math.min(c,TOP)).slice(1,3):look(0,p.gap);
+    b.className='go'; b.innerHTML=cow(m,{...face,crown:false,peek:1,skin:looks[p.user_id]}); const t=span('',p.nick+(mine?' (나)':'')), s=document.createElement('small'), times=document.createElement('b'); times.textContent=`이번 달 ${c}회`; t.append(times);
     s.textContent=(p.streak?`${p.streak}일 연속, ${p.today?'오늘 적었습니다':'오늘은 아직입니다'}`:p.gap?`${p.gap}일 비웠습니다`:'아직 적은 이름이 없습니다')+(p.head?' · 방장':''); t.append(s); b.append(t);
     b.onclick=()=>act(b,async()=>{if(mine)return show('home');
       const [d,r]=await Promise.all([days(p.user_id),marks(p.user_id)]); await learn(r); visitor({id:p.user_id,nick:p.nick,look:looks[p.user_id],days:d,reacts:r}); show('home'); $('leaveV').focus()});
@@ -691,8 +699,7 @@ let gAsk=0;
 async function gRank(){
   const g=room.id, n=++gAsk, y=gDay.getFullYear(), m=gDay.getMonth(), sum=new Map(), from=key(new Date(y,gYear?0:m,1)), to=key(new Date(y,gYear?12:m+1,0));
   $('gWhen').textContent=gYear?`${y}년`:`${y}년 ${m+1}월`; $('gM').setAttribute('aria-pressed',!gYear); $('gY').setAttribute('aria-pressed',gYear);
-  for(let i=0;;i+=1000){const d=await ask(sb.from('days').select('user_id,day,memo').in('user_id',folk.map(p=>p.user_id)).gte('day',from).lte('day',to).order('day').order('user_id').range(i,i+999));
-    for(const x of d)tally(sum,x.memo); if(d.length<1000)break}
+  for(const x of await written(from,to))tally(sum,x.memo);
   if(still(g,'names')&&n===gAsk)stand(sum,$('gTop'),$('gRest'),$('gNone'));
 }
 const turn=n=>{gDay=new Date(gDay.getFullYear()+(gYear?n:0),gDay.getMonth()+(gYear?0:n),1);gRank().catch(sorry)};
