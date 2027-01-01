@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <title>꿀렁카우</title>
 <meta name="description" content="날마다 이름을 적고, 친구와 그룹을 만들어 서로의 캘린더에 놀러 가는 달력">
-<meta name="version" content="2027.01.01-2155"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
+<meta name="version" content="2027.01.01-2243"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="꿀렁카우">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
@@ -772,8 +772,19 @@ async function bellStart(){
   drawBell(); if(!canBell)return; worker=await navigator.serviceWorker.register('sw.js');
   const s=await sheet(); if(s&&Notification.permission==='granted'){await tellBell(s);belled=true;drawBell()}
 }
-async function goTalk(g){if(!me)return; if(guest)visitor(null); closeDay(); now='talk'; await crew(g); show('crew')}
-if(canBell)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{}; if(d.ask)e.ports[0].postMessage(!document.hidden&&!$('crew').hidden&&now==='talk'&&room?.id===d.ask); else if(d.go)goTalk(d.go).catch(sorry)});
+// 알림으로 갈 채팅방. 켜지는 중이면 기억해 두었다가 start 가 연다
+let goal=/^#chat=([0-9a-f-]{36})$/.exec(location.hash)?.[1];
+async function goTalk(g){goal=g; if(!ready)return; if(guest)visitor(null); closeDay(); now='talk'; await crew(g); if(goal===g)goal=null; show('crew')}
+// 알림을 누를 때 sw.js 가 적어 둔 방을 읽는다. 적히기 전에 화면이 먼저 켜지기도 해서 몇 번 본다
+async function readGoal(){
+  for(const ms of[0,300,900,2000]){await new Promise(r=>setTimeout(r,ms)); if(document.hidden)return;
+    const c=await caches.open('go'), x=await c.match('go'); if(!x)continue; await c.delete('go');
+    const {g,at}=await x.json(); if(Date.now()-at<12e4)await goTalk(g); return}
+}
+const lookGoal=()=>{if(canBell&&'caches' in window&&!document.hidden)readGoal().catch(sorry)};
+document.addEventListener('visibilitychange',lookGoal); addEventListener('pageshow',lookGoal);
+addEventListener('hashchange',()=>{const g=/^#chat=([0-9a-f-]{36})$/.exec(location.hash)?.[1]; if(g){history.replaceState(null,'',location.pathname);goTalk(g).catch(sorry)}});
+if(canBell)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{}; if(d.ask)e.ports[0].postMessage(!document.hidden&&!$('crew').hidden&&now==='talk'&&room?.id===d.ask); else if(d.go){caches.delete('go').catch(console.error);goTalk(d.go).catch(sorry)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('crew').hidden&&now==='talk'){hear();hushBell()}});
 
 // 자료방. 여기 올린 것, 그룹 사람들의 캘린더, 채팅에 든 사진과 링크를 날짜별로 모은다
@@ -882,7 +893,7 @@ $('bye').onclick=()=>{const t=prompt(`탈퇴하면 내 기록과 사진, 반응,
     await bellOff().catch(console.error); await ask(sb.rpc('delete_me'));dirty={};try{localStorage.removeItem(KEY)}catch{}await sb.auth.signOut({scope:'local'});location.reload()})};
 
 // 초대 링크로 오면 로그인한 뒤 코드가 채워진 화면을 연다. 들어가기는 본인이 누른다
-const fromBell=/^#chat=([0-9a-f-]{36})$/.exec(location.hash)?.[1];
+if(goal)history.replaceState(null,'',location.pathname);
 const invite=/^#g=([a-z0-9]{8})$/i.exec(location.hash)?.[1];
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#g='))location.reload()});
 let fresh=!!invite;
@@ -936,10 +947,10 @@ async function start(){
   try{dirty=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
   save=(k,r)=>ask(r.memo.trim()?sb.from('days').upsert({user_id:id,day:k,memo:r.memo}):sb.from('days').delete().match({user_id:id,day:k}));
   ready=true; for(const i of['memo','add'])$(i).disabled=false;
-  say(''); show('home'); grid(); panel(); if(Object.keys(dirty).length)flush();
+  say(''); if(!goal)show('home'); grid(); panel(); if(Object.keys(dirty).length)flush();
   sweep().catch(console.error); auto(); bellStart().catch(console.error);
   try{const n=sessionStorage.getItem('kkulleong-new'); if(n){sessionStorage.removeItem('kkulleong-new');say('새 버전으로 바뀌었습니다'+(n.trim()?': '+n:''));hush=setTimeout(say,5000,'')}}catch{}
-  if(fromBell){history.replaceState(null,'',location.pathname);await goTalk(fromBell)}
+  if(goal)await goTalk(goal).catch(e=>{goal=null;show('home');sorry(e)});
   if(invite){history.replaceState(null,'',location.pathname);await crew('');$('jcode').value=invite.toUpperCase();show('crew')}
 }
 const boot=()=>start().catch(e=>{console.error(e);say('연결하지 못했습니다. 다시 연결하는 중입니다',true);setTimeout(boot,5000)});
