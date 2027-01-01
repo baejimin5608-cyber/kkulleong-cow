@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <title>꿀렁카우</title>
 <meta name="description" content="날마다 이름을 적고, 친구와 그룹을 만들어 서로의 캘린더에 놀러 가는 달력">
-<meta name="version" content="2027.01.01-2119"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
+<meta name="version" content="2027.01.01-2125"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="꿀렁카우">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
@@ -27,6 +27,8 @@ header button{min-width:44px;height:44px;border-radius:22px;display:grid;place-i
 header button:hover{background:#ffffff1f}header :focus-visible{outline-color:var(--pop)}
 header svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 #now{font-size:15px;padding:0 8px}
+#mine{justify-self:center}#mine svg{width:200px;height:140px;margin-top:14px}#dress{display:grid;gap:8px}#dress h3{font-weight:400;font-size:16px;margin:8px 0 0;color:var(--dim)}#dress .inks{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px}#dress .inks button{height:44px;border-radius:50%;width:44px;padding:5px;justify-self:center}#dress .inks i{display:block;height:100%;border-radius:50%;border:1.5px solid #ffffff59}#dress .inks [aria-pressed=true]{outline:3px solid var(--pop)}
+#dress .wears{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}#dress .wears button{padding:10px 2px 8px;border-radius:20px;background:var(--field);font-size:13px;display:grid;justify-items:center;gap:4px;word-break:keep-all}#dress .wears svg{width:64px;height:45px}#dress .wears [aria-pressed=true]{outline:3px solid var(--pop);outline-offset:-3px}
 #themes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#qr{display:block;border-radius:28px;justify-self:center}#themes button{display:grid;place-items:center;height:68px;border-radius:22px;font-size:13px;align-content:center;gap:5px}
 #themes i{width:28px;height:28px;border-radius:50%;border:1.5px solid #ffffff8c}
 #themes [aria-pressed=true]{background:#ffffff26}#themes [aria-pressed=true] i{outline:2px solid #fff;outline-offset:2px}
@@ -100,6 +102,7 @@ h2{font-size:52px;line-height:1;margin:0}h2 small{font-size:17px;color:var(--dim
 .when{display:flex;align-items:center}.when b{font-weight:400;font-size:19px;white-space:nowrap}.when button{min-width:44px;height:44px;border-radius:22px;display:grid;place-items:center}.when svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.when>span{display:flex;margin-left:auto;padding:4px;border-radius:26px;background:var(--field)}.part .podium{width:100%;padding:10px 0 0}.part .ranks{width:100%;padding:4px 0}
 .bell{display:flex;align-items:center;gap:10px}.bell[hidden]{display:none}.bell p{flex:1}.bell .thin{flex:none}.bell:not([hidden])~#talk{height:max(200px,calc(100dvh - 436px))}#talk{height:max(220px,calc(100dvh - 370px));overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:26px;background:var(--field)}#talk:empty::after{content:"첫 말을 걸어 보세요";margin:auto;color:var(--dim)}#talk h3{margin:12px auto 6px;font-weight:400;font-size:14px;color:var(--dim)}#talk .old{align-self:center;min-height:44px;padding:0 16px;color:var(--dim);font-size:15px}
 .say{display:grid;justify-items:start;max-width:84%;align-self:flex-start}.say.me{align-self:flex-end;justify-items:end}.say small{font-size:14px;color:var(--dim);margin:6px 8px 2px}.say p{margin:0;min-width:0;padding:9px 15px;border-radius:20px;background:var(--line);color:var(--ink);font-size:17px;line-height:1.4;overflow-wrap:anywhere;word-break:keep-all;white-space:pre-wrap}.say.me p{background:var(--pop);color:#1b1a18}.say>div{display:flex;align-items:flex-end;gap:2px}.say.me>div{flex-direction:row-reverse}.say time{font-size:12px;color:var(--dim);padding:0 5px 3px;white-space:nowrap;flex:none}.say button{min-width:32px;height:38px;color:var(--dim);font-size:13px;flex:none}
+#talk small svg{width:30px;height:21px;vertical-align:-4px;margin-right:5px}.say .read{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0;margin-top:2px;flex-direction:row}.say .read button{width:40px;min-width:40px;height:36px;display:grid;place-items:center;border-radius:14px}.say .read button[aria-pressed=true]{background:var(--line)}.say .read svg{width:32px;height:23px}.say .read small{margin:0 6px 0 0;color:var(--ink)}
 #talkF,#linkF{flex-wrap:nowrap}#talkF input,#linkF input{flex:1;min-width:0}#talkF button,#linkF button{flex:none}
 #pics h2{font-size:18px;font-weight:400;margin:14px 2px 8px}#pics h2:first-child{margin-top:0}#pics h2 small{color:var(--dim);font-size:14px;margin-left:8px}#pics .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#pics .shots button{aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--field)}#pics .shots img{display:block;width:100%;height:100%;object-fit:cover;color:transparent}#pics ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}#pics li{display:flex;align-items:center;border-radius:22px;background:var(--field)}#pics li a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 14px 8px 8px;color:inherit;text-decoration:none}#pics li img,#pics li svg{flex:none;width:84px;height:48px;border-radius:14px;object-fit:cover;background:var(--line)}#pics li svg{width:48px;padding:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}#pics li span{display:grid;min-width:0;overflow-wrap:anywhere;line-height:1.3}#pics li small{font-size:14px;color:var(--dim)}#pics li button{width:44px;height:44px;flex:none;color:var(--dim)}
 #pics:empty::after{content:"아직 모인 자료가 없습니다";color:var(--dim)}#by{margin:12px 0 0;text-align:center;color:var(--dim)}#by:empty{display:none}
@@ -140,7 +143,7 @@ header>div,main{max-width:none}main{padding:12px 24px 14px}#grid{grid-template-r
 <div id="crew" hidden><header><div><button id="backC" class="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>달력</button><div class="row"><h1>그룹</h1></div></div></header>
 <div class="page"><div id="tabs"></div>
 <div id="room" class="page" style="padding:0;margin:0;width:100%"><div id="parts"></div>
-<div id="w-people" class="part"><ul id="people"></ul><div class="acts"><button class="big" id="call">친구 초대하기</button><button class="thin" id="quit">그룹 나가기</button></div><p id="code"></p></div>
+<div id="w-people" class="part"><ul id="people"></ul><div class="acts"><button class="big" id="call">친구 초대하기</button><button class="thin" id="dressB">내 꿀렁카우 꾸미기</button><button class="thin" id="quit">그룹 나가기</button></div><p id="code"></p></div>
 <div id="w-names" class="part" hidden><div class="when"><button id="gPrev" aria-label="이전"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><b id="gWhen"></b><button id="gNext" aria-label="다음"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button><span><button id="gM">월</button><button id="gY">년</button></span></div>
 <ol id="gTop" class="podium"></ol><ol id="gRest" class="ranks"></ol><p id="gNone" class="none">이때는 아무도 이름을 적지 않았습니다</p></div>
 <div id="w-talk" class="part" hidden><div class="bell"><p></p><button class="thin"></button></div><div id="talk" role="log" aria-label="채팅" tabindex="0"></div><form id="talkF"><input id="word" aria-label="보낼 말" placeholder="하고 싶은 말" autocomplete="off" maxlength="500" enterkeyhint="send"><button class="big">보내기</button></form></div>
@@ -151,7 +154,8 @@ header>div,main{max-width:none}main{padding:12px 24px 14px}#grid{grid-template-r
 </div></div>
 <dialog id="photo"><img id="big" alt=""><p id="by"></p><div><button class="thin" id="unpic">사진 지우기</button><button class="big" id="unview">닫기</button></div></dialog>
 <div id="set" hidden><header><div><button id="backS" class="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>달력</button><div class="row"><h1>설정</h1></div></div></header>
-<div class="page"><h2>테마</h2><div id="themes"></div>
+<div class="page"><h2 id="dressH">내 꿀렁카우</h2><div id="mine" class="live"></div><div id="dress"></div>
+<h2>테마</h2><div id="themes"></div>
 <h2>채팅 알림</h2><div class="bell"><p></p><button class="thin"></button></div>
 <h2>설치 QR</h2><p>휴대폰 카메라로 찍으면 누구나 꿀렁카우를 설치할 수 있습니다.</p><img id="qr" src="qr.png" width="240" height="240" alt="꿀렁카우 설치 화면으로 가는 QR 코드"><div class="acts"><button class="thin" id="send">설치 링크 보내기</button><button class="thin" id="here">이 기기에 설치하기</button></div>
 <h2>업데이트</h2><p id="ver"></p><button class="big" id="renew" style="justify-self:start">업데이트 확인하기</button>
@@ -197,23 +201,51 @@ function grid(){
 }
 // 이름 하나는 memo 의 한 줄이다
 const lines=(k=key(sel))=>at(k).memo.split('\n').filter(l=>l.trim());
+// 꾸미기. 바탕색과 무늬색을 섞고 머리와 얼굴에 하나씩 얹는다. 저장 꼴은 「바탕 무늬 머리 얼굴」
+const INKS={ffffff:'하양',fff1d6:'크림',ffe08a:'노랑',ffb067:'주황',c98f5a:'캐러멜',['8a5a3c']:'갈색',ffc9b0:'살구',ffb3cf:'분홍',ff7aa8:'진분홍',e8505b:'빨강',cdb8ff:'연보라',['8a5cf0']:'보라',a5d8ff:'하늘',['4c7df0']:'파랑',['26335c']:'남색',a8ecd0:'민트',['5fbf77']:'초록',['2fa7a0']:'청록',a9adb8:'회색',['383641']:'검정'};
+const HATS={
+  cap:['야구 모자','<path d="M62 61Q62 22 100 22T138 61z" fill="#e8505b"/><path d="M92 54Q134 46 164 66Q134 74 92 63z" fill="#b93643"/><circle cx="100" cy="22" r="4.500" fill="#b93643"/>'],
+  beanie:['털모자','<circle cx="100" cy="17" r="10" fill="#fff"/><path d="M58 58Q58 20 100 20T142 58z" fill="#4c9be8"/><rect x="53" y="50" width="94" height="16" rx="8" fill="#2f6fb5"/>'],
+  straw:['밀짚모자','<path d="M68 56Q66 18 100 18T132 56z" fill="#f0cf7f"/><path d="M67.500 44h65v12h-65z" fill="#e8505b"/><ellipse cx="100" cy="58" rx="68" ry="10" fill="#e6bd62"/>'],
+  top:['마술 모자','<rect x="72" y="11" width="56" height="48" rx="5" fill="#3a3550" stroke="#8d86ad" stroke-width="2"/><path d="M72 43h56v10H72z" fill="#b07cff"/><ellipse cx="100" cy="58" rx="48" ry="8" fill="#3a3550" stroke="#8d86ad" stroke-width="2"/>'],
+  party:['고깔모자','<path d="M100 14L128 58Q100 68 72 58z" fill="#ffd75e"/><circle cx="98" cy="36" r="4" fill="#ff6a8a"/><circle cx="88" cy="52" r="4" fill="#4c9be8"/><circle cx="110" cy="51" r="4" fill="#5cc46e"/><circle cx="100" cy="14" r="7" fill="#ff6a8a"/>'],
+  chef:['요리사 모자','<circle cx="76" cy="32" r="16" fill="#fff"/><circle cx="124" cy="32" r="16" fill="#fff"/><circle cx="100" cy="27" r="19" fill="#fff"/><path d="M69 36h62v24q-31 8-62 0z" fill="#fff"/><path d="M69 50q31 8 62 0" fill="none" stroke="#c9cfdd" stroke-width="3"/>'],
+  santa:['산타 모자','<path d="M60 58Q64 16 108 18Q142 20 154 48L138 58z" fill="#e0363f"/><circle cx="154" cy="50" r="9" fill="#fff"/><rect x="54" y="50" width="92" height="15" rx="7.500" fill="#fff"/>'],
+  grad:['학사모','<path d="M70 42h60v20q-30 8-60 0z" fill="#2d3350" stroke="#8790b8" stroke-width="2"/><path d="M100 18l54 19-54 19-54-19z" fill="#3c446b" stroke="#8790b8" stroke-width="2" stroke-linejoin="round"/><path d="M100 37l42 6v18" fill="none" stroke="#ffd75e" stroke-width="3.500"/><circle cx="142" cy="63" r="4.500" fill="#ffd75e"/>'],
+  bow:['리본','<path d="M100 48Q74 26 68 38T72 66Q84 66 100 52Q116 66 128 66T132 38T100 48z" fill="#ff7aa8" stroke="#d94f80" stroke-width="2.500" stroke-linejoin="round"/><circle cx="100" cy="50" r="8" fill="#d94f80"/>'],
+  flower:['꽃','<g fill="#ffd1e3" stroke="#f29bbd" stroke-width="1.500"><circle cx="100" cy="38" r="9"/><circle cx="113" cy="47" r="9"/><circle cx="108" cy="61" r="9"/><circle cx="92" cy="61" r="9"/><circle cx="87" cy="47" r="9"/></g><circle cx="100" cy="51" r="8" fill="#ffc53d"/>'],
+  sprout:['새싹','<path d="M100 54V32" stroke="#3f9e52" stroke-width="5" stroke-linecap="round"/><path d="M100 34Q96 12 70 16Q74 38 100 34z" fill="#5cc46e"/><path d="M100 34Q104 12 130 16Q126 38 100 34z" fill="#7ddb8c"/>'],
+  phones:['헤드폰','<path d="M46 92Q42 28 100 28T154 92" fill="none" stroke="#8a63e8" stroke-width="9"/><rect x="34" y="76" width="21" height="36" rx="10" fill="#b79bff"/><rect x="145" y="76" width="21" height="36" rx="10" fill="#b79bff"/>'],
+  halo:['천사 고리','<ellipse cx="100" cy="24" rx="32" ry="8" fill="none" stroke="#ffe27a" stroke-width="6"/>']};
+const WEARS={
+  sun:['선글라스','<path d="M50 80h100" stroke="#15131c" stroke-width="5"/><rect x="53" y="77" width="42" height="28" rx="12" fill="#15131c" stroke="#a9adc4" stroke-width="2"/><rect x="105" y="77" width="42" height="28" rx="12" fill="#15131c" stroke="#a9adc4" stroke-width="2"/><path d="M62 90l9-8M114 90l9-8" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".7"/>'],
+  round:['동그란 안경','<g fill="#ffffff26" stroke="#e9b949" stroke-width="4.500"><circle cx="74" cy="91" r="19"/><circle cx="126" cy="91" r="19"/><path d="M93 89q7-5 14 0" fill="none"/></g>'],
+  heart:['하트 안경','<path d="M90 86h20" stroke="#c52f5b" stroke-width="4"/><g fill="#ff4f7d" stroke="#c52f5b" stroke-width="3" stroke-linejoin="round"><path id="h" d="M74 109Q50 94 53 82T74 82Q92 70 95 82T74 109z"/><path d="M126 109Q102 94 105 82T126 82Q144 70 147 82T126 109z"/></g>'.replace(' id="h"','')],
+  star:['별 안경','<path d="M90 90h20" stroke="#c98a12" stroke-width="4"/><g fill="#ffd23d" stroke="#c98a12" stroke-width="3" stroke-linejoin="round"><path d="M74 68l7 14 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z"/><path d="M126 68l7 14 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z"/></g>'],
+  goggle:['물안경','<path d="M44 90h9M147 90h9" stroke="#ff8a3d" stroke-width="7"/><rect x="52" y="74" width="96" height="33" rx="15" fill="#8fdcff99" stroke="#ff8a3d" stroke-width="5"/><path d="M64 92l10-10" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'],
+  patch:['안대','<path d="M52 72L150 84" stroke="#15131c" stroke-width="4.500"/><path d="M109 80h34q2 26-17 27t-17-27z" fill="#15131c" stroke="#a9adc4" stroke-width="2"/>'],
+  stache:['콧수염','<path d="M100 121Q84 114 72 124Q66 128 60 122Q62 138 78 136Q92 135 100 126Q108 135 122 136Q138 138 140 122Q134 128 128 124Q116 114 100 121z" fill="#4a2f22"/>'],
+  band:['반창고','<g transform="rotate(-24 144 112)"><rect x="128" y="105" width="32" height="14" rx="7" fill="#f2c08d" stroke="#c98f5a" stroke-width="1.500"/><rect x="138" y="106" width="12" height="12" fill="#dca06b"/></g>'],
+  mask:['마스크','<path d="M47 106l13 6M153 106l-13 6" stroke="#cfe3f7" stroke-width="4"/><path d="M58 108Q100 98 142 108V130Q126 150 100 150T58 130z" fill="#e8f3ff" stroke="#a9c6e3" stroke-width="2"/><path d="M68 120h64M70 131h60" stroke="#bcd3ea" stroke-width="2.500"/>']};
+const skinOf=s=>/^[0-9a-f]{6} [0-9a-f]{6} [a-z]{0,12} [a-z]{0,12}$/.test(s||'')?s.split(' '):['ffffff','383641','',''];
+const rgb=h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)), dim=h=>'#'+rgb(h).map(v=>Math.round(v*.88).toString(16).padStart(2,'0')).join(''), deep=h=>{const[r,g,b]=rgb(h);return r*.3+g*.59+b*.11<120};
 // 얼룩 젖소. 기분: hi 평소, joy 기쁨, zz 잠. 비운 날이 늘면 drowsy 부스스, sad 서운, pout 삐짐, angry 화남, fume 씩씩, rage 폭발
 // t(0~1)를 주면 졸린 얼굴에서 감격한 얼굴까지 이어서 바뀐다. peek 은 창 위로 얼굴만 내민 모습, crown 은 왕관
-const cow=(m,{peek,crown,back='',front='',t,up=m==='joy'||m==='rage'}={})=>{
-  const W='#fff', S='#dfe3ee', B='#383641', P='#ffb9c4', H='#55505f', I='#23202b', two=f=>f(-1)+f(1), day=t!=null, low=!day&&!up&&m!=='hi', mad={pout:.1,angry:.26,fume:.4,rage:.62}[m]||0;
+const cow=(m,{peek,crown,back='',front='',t,skin=(guest||me)?.look,bare,up=m==='joy'||m==='rage'}={})=>{
+  const [c1,c2,hat,wear]=skinOf(skin), W='#'+c1, B='#'+c2, S=c1==='ffffff'?'#dfe3ee':dim(c1), dark=s=>deep(s<0?c2:c1), ink=s=>dark(s)?'#fff':I, P='#ffb9c4', H='#55505f', I='#23202b', two=f=>f(-1)+f(1), day=t!=null, low=!day&&!up&&m!=='hi', mad={pout:.1,angry:.26,fume:.4,rage:.62}[m]||0;
   const line=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   const tilt=day?30-t*56:{joy:-24,zz:30,drowsy:22,sad:44,pout:16,angry:-8,fume:-20,rage:-34}[m]??4;
   const ears=two(s=>`<g transform="translate(${100+s*48} 74) rotate(${s*tilt})"><g class="ear${s<0?' l':''}"><ellipse cx="${s*17}" rx="23" ry="13" fill="${s<0?B:W}"/><ellipse cx="${s*18}" cy="1" rx="14" ry="7" fill="${P}"/></g></g>`);
   const horns=two(s=>`<path d="M${100+s*18} 58Q${100+s*20} 34 ${100+s*36} 30Q${100+s*42} 48 ${100+s*36} 64z" fill="#f3dfb4" stroke="#f3dfb4" stroke-width="5" stroke-linejoin="round"/>`);
-  const ball=(s,x,k=1,dx=0)=>`<ellipse cx="${x}" cy="91" rx="${10*k}" ry="${12.5*k}" fill="${I}"${s<0?' stroke="#fff" stroke-width="3.5"':''}/><circle cx="${x+3+dx}" cy="${91-5*k}" r="${4*k}" fill="#fff"/><circle cx="${x-3+dx}" cy="96" r="1.9" fill="#fff"/>`;
-  const lid=(s,x,a)=>a<.05?'':`<path d="M${x-14} 74h28v${(4+a*25).toFixed(1)}q-14 ${(5-a*4).toFixed(1)}-28 0z" fill="${s<0?B:W}"/>`+line(`M${x-12} ${(78+a*25).toFixed(1)}q12 ${(5-a*4).toFixed(1)} 24 0`,s<0?'#fff':I,3.5);
-  const arc=(s,x,y,d)=>line(`M${x-10} ${y}q10 ${d} 20 0`,s<0?'#fff':I,5), brow=(s,x,a,b,w=5)=>line(`M${x-s*12} ${b}L${x+s*12} ${a}`,s<0?'#fff':I,w);
+  const ball=(s,x,k=1,dx=0)=>`<ellipse cx="${x}" cy="91" rx="${10*k}" ry="${12.5*k}" fill="${I}"${dark(s)?' stroke="#fff" stroke-width="3.5"':''}/><circle cx="${x+3+dx}" cy="${91-5*k}" r="${4*k}" fill="#fff"/><circle cx="${x-3+dx}" cy="96" r="1.9" fill="#fff"/>`;
+  const lid=(s,x,a)=>a<.05?'':`<path d="M${x-14} 74h28v${(4+a*25).toFixed(1)}q-14 ${(5-a*4).toFixed(1)}-28 0z" fill="${s<0?B:W}"/>`+line(`M${x-12} ${(78+a*25).toFixed(1)}q12 ${(5-a*4).toFixed(1)} 24 0`,ink(s),3.5);
+  const arc=(s,x,y,d)=>line(`M${x-10} ${y}q10 ${d} 20 0`,ink(s),5), brow=(s,x,a,b,w=5)=>line(`M${x-s*12} ${b}L${x+s*12} ${a}`,ink(s),w);
   const heart=x=>`<path d="M${x} 104q-15-10-13-19 5-10 13-1 8-9 13 1 2 9-13 19z" fill="#ff4f6d" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`;
-  const star=(s,x)=>`<path d="M${x} 77l4.4 9 9.900 1.400-7.200 7 1.700 9.900-8.800-4.700-8.800 4.700 1.700-9.900-7.200-7 9.900-1.400z" fill="#ffd75e" stroke="${s<0?'#fff':I}" stroke-width="3.5" stroke-linejoin="round"/>`;
+  const star=(s,x)=>`<path d="M${x} 77l4.4 9 9.900 1.400-7.200 7 1.700 9.900-8.800-4.700-8.800 4.700 1.700-9.900-7.200-7 9.900-1.400z" fill="#ffd75e" stroke="${ink(s)}" stroke-width="3.5" stroke-linejoin="round"/>`;
   const eyes=two(s=>{const x=100+s*26;
     if(day)return t<.32?ball(s,x,.9+t*.6)+lid(s,x,.62-t*4.4):t<.43?(s<0?ball(s,x,1.1):arc(s,x,95,-13)):t<.64?arc(s,x,95,-15):t<.78?heart(x):star(s,x);
     return m==='hi'?ball(s,x):m==='joy'?arc(s,x,95,-15):m==='zz'?arc(s,x,90,10):m==='drowsy'?ball(s,x,.95)+lid(s,x,s<0?.66:.4)
-      :m==='sad'?`<ellipse cx="${x}" cy="94" rx="8.5" ry="9.5" fill="${I}"${s<0?' stroke="#fff" stroke-width="3"':''}/><circle cx="${x-2}" cy="97" r="3" fill="#fff"/>`+line(`M${x-s*9} 75l${s*18} 7`,s<0?'#fff':I,4.5)
+      :m==='sad'?`<ellipse cx="${x}" cy="94" rx="8.5" ry="9.5" fill="${I}"${dark(s)?' stroke="#fff" stroke-width="3"':''}/><circle cx="${x-2}" cy="97" r="3" fill="#fff"/>`+line(`M${x-s*9} 75l${s*18} 7`,ink(s),4.5)
       :m==='pout'?ball(s,x,.85,4)+lid(s,x,.3)+brow(s,x,74,76,4.5)
       :m==='rage'?`<ellipse cx="${x}" cy="94" rx="11" ry="10" fill="#fff" stroke="${I}" stroke-width="3"/><circle cx="${x-s*3}" cy="95" r="4" fill="#d3202f"/>`+brow(s,x,70,87,7)
       :ball(s,x,.8)+brow(s,x,m==='fume'?70:72,m==='fume'?86:83,6)});
@@ -224,12 +256,12 @@ const cow=(m,{peek,crown,back='',front='',t,up=m==='joy'||m==='rage'}={})=>{
     :m==='rage'?`<path d="M80 142q0-20 20-20t20 20q-20 7-40 0z" fill="#7d1020" stroke="${I}" stroke-width="3.5" stroke-linejoin="round"/><path d="M86 130q14-7 28 0l-3 5H89z" fill="#fff"/>`:m==='fume'?`<rect x="85" y="126" width="30" height="13" rx="6" fill="#fff" stroke="${I}" stroke-width="3.5"/>`+line('M95 127v11M105 127v11M87 132.500h26',I,2):bend(-11,12);
   const blush=day&&t>.1?two(s=>`<ellipse cx="${100+s*46}" cy="110" rx="9" ry="6" fill="#ff7f98" opacity="${(t*.95).toFixed(2)}"/>`):m==='pout'?two(s=>`<ellipse cx="${100+s*47}" cy="113" rx="11" ry="9" fill="#ff8f9f"/>`):'';
   const head=ears+horns+`<ellipse cx="100" cy="98" rx="56" ry="48" fill="${W}"/><path d="M88 51.1A56 48 0 0 0 45.2 108C60 124 92 118 92 94C92 78 98 66 88 51.1z" fill="${B}"/><path d="M149.6 76A56 48 0 0 0 126 55.5Q128 76 149.6 76z" fill="${B}"/>`
-    +(mad?`<ellipse cx="100" cy="98" rx="56" ry="48" fill="#ff2a2a" opacity="${mad}"/>`:'')+blush+`<ellipse cx="100" cy="125" rx="42" ry="25" fill="${mad>.3?'#ff9aa6':P}"/>`+two(s=>`<ellipse cx="${100+s*16}" cy="115" rx="5" ry="3.8" fill="#e5808f"/>`)+`<g class="eyes">${eyes}</g>`+mouth
+    +(mad?`<ellipse cx="100" cy="98" rx="56" ry="48" fill="#ff2a2a" opacity="${mad}"/>`:'')+blush+`<ellipse cx="100" cy="125" rx="42" ry="25" fill="${mad>.3?'#ff9aa6':P}"/>`+two(s=>`<ellipse cx="${100+s*16}" cy="115" rx="5" ry="3.8" fill="#e5808f"/>`)+`<g class="eyes">${eyes}</g>`+mouth+(bare?'':(WEARS[wear]?.[1]||'')+(crown?'':HATS[hat]?.[1]||''))
     +(crown?'<path d="M79 58l-5-25 14 10 12-17 12 17 14-10-5 25z" fill="#ffd75e" stroke="#ffd75e" stroke-width="5" stroke-linejoin="round"/><circle cx="100" cy="48" r="4.5" fill="#ff7d84"/>':'');
   const zzz=m==='zz'?'<g fill="#aeb6d8"><text x="152" y="42" font-size="26">z</text><text x="172" y="21" font-size="19">z</text></g>':'';
   if(peek)return `<svg viewBox="0 0 200 140" aria-hidden="true"><g class="bob"><g class="nod"><g transform="translate(0 ${low?-6:-9})">${head}</g></g></g>${two(s=>`<ellipse cx="${100+s*58}" cy="138" rx="17" ry="14" fill="${H}"/>`)}${zzz}</svg>`;
   const arm=(s,up)=>up?line(`M${100+s*36} 156q${s*18}-6 ${s*26}-26`,W,17)+line(`M${100+s*62} 130l${s*2}-6`,H,18):line(`M${100+s*36} 156q${s*12} 8 ${s*9} 18`,S,17)+line(`M${100+s*45} 174v3`,H,18);
-  const tail=line('M140 172q26 6 30-14','#f1f3f9',6)+`<ellipse cx="171" cy="152" rx="7" ry="10" fill="${H}"/>`;
+  const tail=line('M140 172q26 6 30-14',c1==='ffffff'?'#f1f3f9':S,6)+`<ellipse cx="171" cy="152" rx="7" ry="10" fill="${H}"/>`;
   return `<svg viewBox="-6 -4 212 208" aria-hidden="true"><ellipse cx="100" cy="197" rx="${up?40:54}" ry="5.5" fill="#000" opacity=".35"/><g transform="translate(0 ${up?-8:0})">${back}${up?'':tail}<ellipse cx="100" cy="164" rx="45" ry="31" fill="${W}"/><path d="M143.5 156A45 31 0 0 1 117 192.7Q106 178 120 166T143.5 156z" fill="${B}"/><path d="M57 155A45 31 0 0 0 64 183Q82 180 76 166T57 155z" fill="${B}"/>${two(s=>`<ellipse cx="${100+s*23}" cy="190" rx="17" ry="9" fill="${H}"/>`)}${arm(-1,up)+arm(1,!low)}${line('M70 148q30 14 60 0','#ff6a5c',8)}<circle cx="100" cy="161" r="9.5" fill="#ffd75e"/><path d="M91.500 163h17" stroke="#d9a62f" stroke-width="2.500"/><circle cx="100" cy="167" r="2.400" fill="#a87a1c"/><g transform="translate(0 ${low?4:0})">${head}</g>${front}</g>${zzz}</svg>`;
 };
 // 연속 1~30일의 젖소. [글귀, 두 팔 들기, 움직임, 젖소 뒤 그림, 젖소 앞 그림]. 자리는 젖소 그림 안의 좌표다
@@ -297,7 +329,7 @@ const milk=(n,gap)=>{
   if(n)crown=`<path class="crown" d="${crown}z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`;
   let drops=''; for(let i=0,c=n&&4+n*1.3;i<c;i++){const a=i*2.4+n, far=126+(i*37%60)/60*(20+n*4.4), r=(3.5+i*7%5*(1+n/24)), f=n===30&&i%3===0?'#ffd75e':'#fff';
     drops+=`<g style="--x:${(Math.cos(a)*far).toFixed()}px;--y:${(Math.sin(a)*far).toFixed()}px;animation-delay:${-(i*.37%1.8).toFixed(2)}s" class="drop"><path d="M0-${(r*1.9).toFixed(1)}Q${r.toFixed(1)}-${(r*.5).toFixed(1)} ${r.toFixed(1)} ${(r*.3).toFixed(1)}A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1-${r.toFixed(1)} ${(r*.3).toFixed(1)}Q-${r.toFixed(1)}-${(r*.5).toFixed(1)} 0-${(r*1.9).toFixed(1)}z" transform="rotate(${(a*57.3-90).toFixed()})" fill="${f}"/></g>`}
-  return `<svg class="milk ${move}" style="--t:${calm.toFixed(2)}s;--a:${n?3+n*.45:3}px;--r:${n?1.5+n*.11:3}deg" viewBox="-200 -170 400 340" aria-hidden="true">${drops}${crown}<defs><linearGradient id="tone${n}-${gap}" x2=".4" y2="1"><stop stop-color="${tone(n,gap,-24)}"/><stop offset="1" stop-color="${tone(n,gap,34)}"/></linearGradient></defs><circle r="112" fill="url(#tone${n}-${gap})"/><g class="cow">${cow(mood,{...face,back,front}).replace('<svg ','<svg x="-112" y="-122" width="224" height="220" overflow="visible" ')}</g></svg>`;
+  return `<svg class="milk ${move}" style="--t:${calm.toFixed(2)}s;--a:${n?3+n*.45:3}px;--r:${n?1.5+n*.11:3}deg" viewBox="-200 -170 400 340" aria-hidden="true">${drops}${crown}<defs><linearGradient id="tone${n}-${gap}" x2=".4" y2="1"><stop stop-color="${tone(n,gap,-24)}"/><stop offset="1" stop-color="${tone(n,gap,34)}"/></linearGradient></defs><circle r="112" fill="url(#tone${n}-${gap})"/><g class="cow">${cow(mood,{bare:1,...face,back,front}).replace('<svg ','<svg x="-112" y="-122" width="224" height="220" overflow="visible" ')}</g></svg>`;
 };
 // 오늘까지 하루도 안 빠진 날 수. 오늘 아직 안 적었으면 어제까지로 센다
 const run=()=>{const d=new Date(), back=()=>d.setDate(d.getDate()-1); d.setHours(12); if(!lines(key(d)).length)back(); let n=0; while(lines(key(d)).length){n++;back()} return n};
@@ -306,7 +338,7 @@ function streak(){
   const n=run(), now=key(new Date()), today=lines(now).length>0;
   // 마지막으로 적은 날부터 어제까지 비운 날 수. 적은 적이 없으면 0
   const last=all().filter(k=>k<now&&lines(k).length).sort().pop(), gap=n||!last?0:Math.round((Date.parse(now)-Date.parse(last))/864e5)-1;
-  if(shown===(shown=[n,today,gap,guest?.id].join()))return;
+  if(shown===(shown=[n,today,gap,guest?.id,(guest||me)?.look].join()))return;
   const [mood,face]=look(n,gap);
   $('streak').innerHTML=cow(mood,{...face,crown:false,peek:1})+`<span>${n}<small style="font-size:inherit">일</small></span>`; $('streak').setAttribute('aria-label',`연속 ${n}일`);
   $('splash').innerHTML=milk(n,gap); $('days').textContent=`${n}일 연속`; $('run').style.setProperty('--mood',tone(n,gap));
@@ -476,7 +508,7 @@ async function marks(id){
   const o={}; for(let i=0;;i+=1000){const d=await ask(sb.from('reactions').select('day,kind,from_id').eq('owner_id',id).order('day').order('from_id').range(i,i+999));
     for(const x of d)(o[x.day]??=[]).push(x); if(d.length<1000)return o}
 }
-const names={};
+const names={}, looks={};
 async function learn(o){
   const ids=[...new Set(Object.values(o).flat().map(x=>x.from_id))].filter(i=>!(i in names)).slice(0,200); if(!ids.length)return;
   for(const p of await ask(sb.from('profiles').select('id,nick').in('id',ids)))names[p.id]=p.nick;
@@ -549,13 +581,14 @@ async function pull(){
 }
 setInterval(()=>{if(!document.hidden)pull()},60000);
 
-const visitor=g=>{guest=g;document.body.classList.toggle('guest',!!g);$('visit').hidden=!g;$('whose').textContent=g?`${g.nick}님의 캘린더`:'';
+const visitor=g=>{guest=g;mood='';document.body.classList.toggle('guest',!!g);$('visit').hidden=!g;$('whose').textContent=g?`${g.nick}님의 캘린더`:'';
   sel=new Date();month=new Date(sel.getFullYear(),sel.getMonth(),1);undoable();grid();panel()};
 let groups=[], room=null, folk=[], boss=false;
 async function crew(pick){
   groups=await ask(sb.from('groups').select('id,name,code').order('name'));
   room=groups.find(g=>g.id===(pick??room?.id))||(pick===''?null:groups[0])||null;
   const people=folk=room?await ask(sb.rpc('group_board',{p_group:room.id,p_today:key(new Date())})):[];
+  if(room)for(const p of await ask(sb.from('profiles').select('id,look').in('id',people.map(p=>p.user_id))))looks[p.id]=p.look;
   const tab=(t,on,f)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',on);b.onclick=()=>act(b,f);return b};
   $('tabs').replaceChildren(...groups.map(g=>tab(g.name,g===room,()=>crew(g.id))),tab('+ 그룹 추가',!room,()=>crew('')));
   $('room').hidden=!room; $('join').hidden=!!room; 
@@ -563,10 +596,10 @@ async function crew(pick){
   boss=people.find(p=>p.head)?.user_id===me.id;
   $('people').replaceChildren(...people.map(p=>{
     names[p.user_id]=p.nick; const mine=p.user_id===me.id, li=document.createElement('li'), b=document.createElement('button'), [m,face]=look(p.streak,p.gap);
-    b.className='go'; b.innerHTML=cow(m,{...face,crown:false,peek:1}); const t=span('',p.nick+(mine?' (나)':'')), s=document.createElement('small');
+    b.className='go'; b.innerHTML=cow(m,{...face,crown:false,peek:1,skin:looks[p.user_id]}); const t=span('',p.nick+(mine?' (나)':'')), s=document.createElement('small');
     s.textContent=(p.streak?`${p.streak}일 연속, ${p.today?'오늘 적었습니다':'오늘은 아직입니다'}`:p.gap?`${p.gap}일 비웠습니다`:'아직 적은 이름이 없습니다')+(p.head?' · 방장':''); t.append(s); b.append(t);
     b.onclick=()=>act(b,async()=>{if(mine)return show('home');
-      const [d,r]=await Promise.all([days(p.user_id),marks(p.user_id)]); await learn(r); visitor({id:p.user_id,nick:p.nick,days:d,reacts:r}); show('home'); $('leaveV').focus()});
+      const [d,r]=await Promise.all([days(p.user_id),marks(p.user_id)]); await learn(r); visitor({id:p.user_id,nick:p.nick,look:looks[p.user_id],days:d,reacts:r}); show('home'); $('leaveV').focus()});
     li.append(b);
     if(boss&&!mine){const x=document.createElement('button');x.className='thin';x.textContent='내보내기';x.setAttribute('aria-label',p.nick+' 내보내기');
       x.onclick=()=>{if(confirm(`${p.nick}님을 그룹에서 내보낼까요? 초대 코드도 새로 바뀝니다.`))act(x,async()=>{await ask(sb.from('members').delete().match({group_id:room.id,user_id:p.user_id}));await crew()})};li.append(x)}
@@ -595,27 +628,38 @@ const dayName=at=>new Date(at).toLocaleDateString('ko-KR',{...new Date(at).getFu
 
 // 채팅. 여는 동안 4초마다 새 글만 받는다
 // shortcut: 물어보는 방식이라 몇 초 늦다, 쓰는 사람이 많아지면 Supabase Realtime 으로 바꾼다
+let seen={}, seenKey='', told=0;
 let talk=[], older=false, listening=false;
 const msgs=g=>sb.from('messages').select('id,user_id,nick,body,at').eq('group_id',g);
 function drawTalk(end){
   const box=$('talk'), stick=end||box.scrollHeight-box.scrollTop-box.clientHeight<60, top=box.scrollHeight-box.scrollTop; let day='', who='';
   const out=[]; if(older){const b=document.createElement('button');b.className='old';b.textContent='지난 대화 더 보기';b.onclick=()=>act(b,async()=>{const g=room.id,d=await ask(msgs(g).lt('id',talk[0].id).order('id',{ascending:false}).limit(50));if(!still(g,'talk'))return;older=d.length===50;talk=[...d.reverse(),...talk];drawTalk()});out.push(b)}
-  for(const m of talk){
+  // 읽은 사람이 같은 내 글이 이어지면 마지막 글에만 붙인다
+  const who2=m=>m&&m.user_id===me.id?folk.filter(p=>p.user_id!==me.id&&seen[p.user_id]>=m.id):[], ids=m=>who2(m).map(p=>p.user_id).join();
+  for(const [i,m] of talk.entries()){
     const d=dayName(m.at); if(d!==day){const h=document.createElement('h3');h.textContent=day=d;out.push(h);who=''}
     const mine=m.user_id===me.id, box=document.createElement('div'), row=document.createElement('div'), p=document.createElement('p'), t=document.createElement('time'); box.className='say'+(mine?' me':'');
-    if(!mine&&who!==m.user_id){const s=document.createElement('small');s.textContent=names[m.user_id]||m.nick;box.append(s)} who=m.user_id;
+    if(!mine&&who!==m.user_id){const s=document.createElement('small');s.innerHTML=cow('hi',{peek:1,skin:looks[m.user_id]||''});s.append(names[m.user_id]||m.nick);box.append(s)} who=m.user_id;
     p.textContent=m.body; t.textContent=clock(m.at); row.append(p,t);
     if(mine||boss){const x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','지우기: '+m.body);x.onclick=()=>{if(confirm('이 글을 지울까요?'))act(x,async()=>{await ask(sb.from('messages').delete().eq('id',m.id));talk=talk.filter(y=>y!==m);drawTalk()})};row.append(x)}
-    box.append(row); out.push(box)}
+    box.append(row);
+    const rs=who2(m), nx=talk[i+1]; if(rs.length&&!(nx?.user_id===me.id&&dayName(nx.at)===d&&ids(nx)===ids(m))){const r=document.createElement('div'),n=document.createElement('small');r.className='read';
+      r.append(...rs.map(p=>{const b=document.createElement('button');b.innerHTML=cow('hi',{peek:1,skin:looks[p.user_id]||''});b.setAttribute('aria-label',p.nick+'님이 읽었습니다');b.onclick=()=>{const on=n.textContent!==p.nick;n.textContent=on?p.nick:'';for(const x of r.querySelectorAll('button'))x.setAttribute('aria-pressed',on&&x===b)};return b}));r.prepend(n);box.append(r)}
+    out.push(box)}
   box.replaceChildren(...out); box.scrollTop=stick?box.scrollHeight:box.scrollHeight-top;
 }
+async function sight(g){
+  const last=talk.at(-1)?.id||0; if(last>told&&!document.hidden){told=last;ask(sb.rpc('read_to',{p_group:g,p_id:last})).catch(e=>{told=0;console.error(e)})}
+  const d=await ask(sb.from('reads').select('user_id,last_id').eq('group_id',g)), k=JSON.stringify(d.map(x=>[x.user_id,x.last_id]).sort()); if(!still(g,'talk')||k===seenKey)return;
+  seenKey=k; seen=Object.fromEntries(d.map(x=>[x.user_id,x.last_id])); drawTalk();
+}
 async function openTalk(){
-  const g=room.id; if($('talk').dataset.g!==g){talk=[];older=false;$('talk').replaceChildren();$('talk').dataset.g=g}
-  const d=await ask(msgs(g).order('id',{ascending:false}).limit(50)); if(!still(g,'talk'))return; older=d.length===50; talk=d.reverse(); drawTalk(true); hushBell();
+  const g=room.id; if($('talk').dataset.g!==g){seen={};seenKey='';told=0;talk=[];older=false;$('talk').replaceChildren();$('talk').dataset.g=g}
+  const d=await ask(msgs(g).order('id',{ascending:false}).limit(50)); if(!still(g,'talk'))return; older=d.length===50; talk=d.reverse(); drawTalk(true); hushBell(); await sight(g); $('talk').scrollTop=$('talk').scrollHeight;
 }
 async function hear(){
   if(listening||document.hidden||$('crew').hidden||!room||now!=='talk')return; listening=true; const g=room.id;
-  try{const d=await ask(msgs(g).gt('id',talk.at(-1)?.id||0).order('id').limit(200)), had=new Set(talk.map(m=>m.id)), fresh=d.filter(m=>!had.has(m.id)); if(still(g,'talk')&&fresh.length){talk.push(...fresh);drawTalk()}}
+  try{const d=await ask(msgs(g).gt('id',talk.at(-1)?.id||0).order('id').limit(200)), had=new Set(talk.map(m=>m.id)), fresh=d.filter(m=>!had.has(m.id)); if(still(g,'talk')&&fresh.length){talk.push(...fresh);drawTalk()} if(still(g,'talk'))await sight(g)}
   catch(e){console.error(e)}finally{listening=false}
 }
 setInterval(hear,4000);
@@ -707,7 +751,20 @@ $('call').onclick=()=>act($('call'),async()=>{
   await pass(text,url,'초대 글을 복사했습니다. 친구에게 붙여 넣으세요')});
 $('quit').onclick=()=>{if(confirm(`「${room.name}」 그룹에서 나갈까요? 그룹 사람들이 내 캘린더를 더는 볼 수 없습니다.${folk.length<2?' 마지막 사람이라 채팅과 자료방 사진도 모두 지워집니다.':' 내가 쓴 글과 올린 사진은 그룹에 남습니다.'}`))act($('quit'),async()=>{if(await alone(room.id))await empty(room.id);await ask(sb.from('members').delete().match({group_id:room.id,user_id:me.id}));room=null;await crew();done('그룹에서 나왔습니다')})};
 $('nickF').onsubmit=e=>{e.preventDefault();const nick=$('nick').value.trim();if(nick)act($('nickF').lastChild,async()=>{await ask(sb.from('profiles').update({nick}).eq('id',me.id));me.nick=names[me.id]=nick;done('별명을 바꿨습니다')})};
-$('gear').onclick=()=>{$('nick').value=me?.nick||'';$('here').hidden=inApp;show('set');$('backS').focus()};
+// 누르는 대로 바로 입히고 차례대로 저장한다
+let wearing=Promise.resolve(), worn=null;
+function dress(keep){
+  const now=skinOf(me.look), at=keep&&[...$('dress').querySelectorAll('button')].indexOf(document.activeElement), sec=(t,c,bs)=>{const h=document.createElement('h3'),d=document.createElement('div');h.textContent=t;d.className=c;d.append(...bs);return[h,d]};
+  const pick=(i,v)=>{const n=[...now];n[i]=v;return n.join(' ')}, set=(b,i,v)=>{b.setAttribute('aria-pressed',now[i]===v);b.onclick=()=>{worn??=me.look;me.look=looks[me.id]=pick(i,v);dress(true);mood='';grid();panel();const mineNow=me.look;
+    wearing=wearing.then(()=>ask(sb.from('profiles').update({look:mineNow}).eq('id',me.id))).then(()=>{worn=mineNow;if(me.look===mineNow)done('저장했습니다')}).catch(e=>{if(me.look===mineNow){me.look=looks[me.id]=worn;dress();mood='';grid();panel()}sorry(e)})};return b};
+  const ink=i=>Object.entries(INKS).map(([c,n])=>{const b=document.createElement('button'),d=document.createElement('i');d.style.background='#'+c;b.append(d);b.setAttribute('aria-label',n);b.title=n;return set(b,i,c)});
+  const wear=(i,all)=>[['',['없음']],...Object.entries(all)].map(([k,[n]])=>{const b=document.createElement('button'),s=[...now];s[2]=s[3]='';s[i]=k;b.innerHTML=cow('hi',{peek:1,skin:s.join(' ')});b.append(span('',n));return set(b,i,k)});
+  $('mine').innerHTML=cow('hi',{peek:1,skin:me.look});
+  $('dress').replaceChildren(...sec('바탕색','inks',ink(0)),...sec('무늬색','inks',ink(1)),...sec('머리','wears',wear(2,HATS)),...sec('얼굴','wears',wear(3,WEARS)));
+  if(at>=0)$('dress').querySelectorAll('button')[at]?.focus({preventScroll:true});
+}
+$('dressB').onclick=()=>{$('gear').click()};
+$('gear').onclick=()=>{dress();$('nick').value=me?.nick||'';$('here').hidden=inApp;show('set');$('backS').focus()};
 $('backS').onclick=()=>{show('home');$('gear').focus({preventScroll:true})};
 const pass=async(text,url,t)=>{if(navigator.share)return navigator.share({text,url}).catch(e=>{if(e.name!=='AbortError')throw e});
   await navigator.clipboard.writeText(text+'\n'+url); done(t)};
@@ -792,7 +849,7 @@ async function start(){
   const {session}=await ask(sb.auth.getSession());
   if(!session){gate();show('login');return say('')}
   const id=session.user.id; say('불러오는 중');
-  const [p,d,m]=await Promise.all([ask(sb.from('profiles').select('id,handle,nick').eq('id',id).maybeSingle()),days(id),marks(id)]);
+  const [p,d,m]=await Promise.all([ask(sb.from('profiles').select('id,handle,nick,look').eq('id',id).maybeSingle()),days(id),marks(id)]);
   if(!p){await sb.auth.signOut({scope:'local'});gate();show('login');return say('없어진 계정입니다. 새로 가입해 주세요',true)}
   await learn(m); me=p; server=d; reacts=m; KEY='kkulleong-unsaved:'+id;
   try{dirty=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
