@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <title>꿀렁카우</title>
 <meta name="description" content="날마다 이름을 적고, 친구와 그룹을 만들어 서로의 캘린더에 놀러 가는 달력">
-<meta name="version" content="2027.01.01-2147"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
+<meta name="version" content="2027.01.01-2153"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="꿀렁카우">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
@@ -58,7 +58,7 @@ h2{font-size:52px;line-height:1;margin:0}h2 small{font-size:17px;color:var(--dim
 .milk{display:block;overflow:visible}
 .grin{display:none}.poke .grin{display:inline}.poke .eyes{display:none}#mid svg,#splash,#lvBig,#mine,#face,#load,#pet svg,.pet,.pic,.none svg{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}.pet svg,.pic svg,#mine svg,#face svg,#load svg{transform-origin:50% 100%}#pet svg{pointer-events:auto;transform-origin:50% 100%}
 .bit{position:fixed;z-index:9;font-size:24px;line-height:1;pointer-events:none}
-#run header>div{display:flex;justify-content:space-between}#lvB,#dressR{border:1px solid #ffffff3d;padding:0 18px;font-size:16px}#run header>div>div{display:flex;gap:8px}#run #level{color:var(--ink);font-size:18px;margin-top:6px}
+#run header>div{display:flex;justify-content:space-between}#lvB,#dressR{border:1px solid #ffffff3d;padding:0 18px;font-size:16px}#run header>div>div{display:flex;gap:8px}#run #level{color:var(--ink);font-size:26px;margin-top:6px}
 #levels{overflow-x:clip}.lv{display:flex;align-items:center;justify-content:space-between;min-height:min(290px,74vw)}.lv>button{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--field);flex:none}.lv>button:disabled{opacity:.3}.lv>button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#lvBig .milk{width:min(250px,54vw)}#lvSay{text-align:center;position:relative}#lvSay h2{font-size:30px;margin:0}#lvSay b{font-weight:400;font-size:18px;word-break:keep-all}
 #lvGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:10px}#lvGrid button{display:grid;justify-items:center;padding:6px 2px 8px;border-radius:22px;background:var(--field);font-size:14px;content-visibility:auto;contain-intrinsic-size:88px 108px}#lvGrid svg{width:80px;height:78px;overflow:hidden}#lvGrid .yet svg{opacity:.5}#lvGrid .yet{color:var(--dim)}#lvGrid [aria-pressed=true]{outline:3px solid var(--pop);outline-offset:-3px}
 .drop{transform:translate(var(--x),var(--y));animation:splat 1.8s cubic-bezier(.15,.7,.4,1) infinite}@keyframes splat{0%{transform:translate(0,0) scale(.4)}70%{opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}
@@ -68,7 +68,7 @@ h2{font-size:52px;line-height:1;margin:0}h2 small{font-size:17px;color:var(--dim
 #title{margin-right:0;white-space:nowrap}#mid{flex:1;min-width:0;display:grid;place-items:center;align-self:end;margin:0 4px}#mid svg{width:100%;max-width:62px;height:auto;stroke:none;display:block;transform-origin:50% 100%}
 #streak{display:flex;align-items:center;gap:5px;padding:0 10px 0 6px;font-size:16px;white-space:nowrap}#streak svg{width:38px;height:27px;stroke:none}
 #run:not([hidden]){display:flex;flex-direction:column;min-height:100dvh;overflow:clip}#run section{background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--mood) 42%,var(--bg)),var(--bg) 72%);flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:64px 20px 40px}#run .milk{width:min(330px,84vw,52dvh)}
-#run section>*{flex:none}#run h1{font-size:min(76px,18vw);white-space:nowrap;margin:74px 0 0;position:relative}#run p{margin:10px 0 0;word-break:keep-all;font-size:20px;position:relative}#run p+p{font-size:16px;color:var(--dim);margin-top:4px}#run header{position:relative;z-index:1}@media(max-height:640px){#run section{padding:36px 20px 20px}#run .milk{width:min(84vw,44dvh)}#run h1{margin-top:44px}}
+#run section>*{flex:none}#run h1{font-size:min(64px,15vw);white-space:nowrap;margin:74px 0 0;position:relative}#run p{margin:10px 0 0;word-break:keep-all;font-size:20px;position:relative}#run p+p{font-size:16px;color:var(--dim);margin-top:4px}#run header{position:relative;z-index:1}@media(max-height:640px){#run section{padding:36px 20px 20px}#run .milk{width:min(84vw,44dvh)}#run h1{margin-top:44px}}
 #shade{position:fixed;inset:0;background:#000000a6;z-index:1}#shade[hidden]{display:none}
 #form{display:flex;gap:8px;margin-top:16px}#memo{flex:1;height:52px;padding:0 18px;background:var(--field);border:1px solid var(--line);border-radius:26px}#memo::placeholder{color:var(--dim)}
 #add{height:52px;padding:0 20px;border-radius:26px;background:var(--pop);color:#1b1a18;font-weight:600;flex:none}
@@ -380,10 +380,10 @@ function streak(){
   const cnt=heads(), g=Math.min(cnt,TOP);
   if(shown===(shown=[n,today,gap,cnt,guest?.id,(guest||me)?.look].join()))return;
   const [mood,face]=n?pose(g).slice(1,3):look(n,gap);
-  $('streak').innerHTML=cow(mood,{...face,crown:false,peek:1})+`<span>${n}<small style="font-size:inherit">일</small></span>`; $('mid').innerHTML=cow(n?today?'joy':'hi':mood,{peek:1}); $('streak').setAttribute('aria-label',`연속 ${n}일`);
-  $('splash').innerHTML=milk(n,gap,g); $('level').textContent=`이번 달 이름 ${cnt}개, ${g}단계`; $('days').textContent=`${n}일 연속`; $('run').style.setProperty('--mood',tone(n,gap));
+  $('streak').innerHTML=cow(mood,{...face,crown:false,peek:1})+`<span>${cnt}<small style="font-size:inherit">회</small></span>`; $('mid').innerHTML=cow(n?today?'joy':'hi':mood,{peek:1}); $('streak').setAttribute('aria-label',`이번 달 ${cnt}회, ${n}일 연속`);
+  $('splash').innerHTML=milk(n,gap,g); $('level').textContent=`${n}일 연속`; $('days').textContent=`이번 달 ${cnt}회`; $('run').style.setProperty('--mood',tone(n,gap));
   $('dressR').hidden=!!guest; $('cheer').textContent=n?pose(g)[0]||'이름을 적으면 모습이 바뀝니다':'젖소가 '+GAPS[Math.min(Math.max(gap,1),7)-1][1];
-  $('goal').textContent=guest?'':n?today?g<TOP?`이름을 하나 더 적으면 ${g+1}단계가 됩니다`:'마지막 단계까지 왔습니다':`오늘 이름을 적으면 ${n+1}일이 됩니다`
+  $('goal').textContent=guest?'':n?today?g<TOP?`이름을 하나 더 적으면 ${g+1}단계가 됩니다`:'마지막 단계까지 왔습니다':`오늘 이름을 적으면 ${n+1}일 연속이 됩니다`
     :(gap?`${gap}일 비웠습니다. `:'')+`오늘 이름을 적으면 ${gap<3?'일어납니다':gap<4?'기운을 차립니다':'화가 풀립니다'}`;
 }
 const showRun=()=>{scroll=scrollY;$('home').hidden=true;$('run').hidden=false;scrollTo(0,0);$('home2').focus()};
