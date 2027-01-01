@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <title>꿀렁카우</title>
 <meta name="description" content="날마다 이름을 적고, 친구와 그룹을 만들어 서로의 캘린더에 놀러 가는 달력">
-<meta name="version" content="2027.01.01-2111"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
+<meta name="version" content="2027.01.01-2119"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="꿀렁카우">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
@@ -98,7 +98,7 @@ h2{font-size:52px;line-height:1;margin:0}h2 small{font-size:17px;color:var(--dim
 .page{max-width:520px;margin:auto;padding:18px 16px 40px;display:grid;gap:12px}.page p{margin:0;color:var(--dim);font-size:15px;word-break:keep-all}.page h2{font-size:20px;margin-top:10px}
 .part{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.part[hidden]{display:none}#parts{display:grid;grid-template-columns:repeat(4,1fr);padding:4px;border-radius:26px;background:var(--field)}#parts button{height:44px;border-radius:22px;white-space:nowrap}#parts [aria-pressed=true],.when [aria-pressed=true]{background:var(--pop);color:#1b1a18}
 .when{display:flex;align-items:center}.when b{font-weight:400;font-size:19px;white-space:nowrap}.when button{min-width:44px;height:44px;border-radius:22px;display:grid;place-items:center}.when svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.when>span{display:flex;margin-left:auto;padding:4px;border-radius:26px;background:var(--field)}.part .podium{width:100%;padding:10px 0 0}.part .ranks{width:100%;padding:4px 0}
-#talk{height:max(220px,calc(100dvh - 370px));overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:26px;background:var(--field)}#talk:empty::after{content:"첫 말을 걸어 보세요";margin:auto;color:var(--dim)}#talk h3{margin:12px auto 6px;font-weight:400;font-size:14px;color:var(--dim)}#talk .old{align-self:center;min-height:44px;padding:0 16px;color:var(--dim);font-size:15px}
+.bell{display:flex;align-items:center;gap:10px}.bell[hidden]{display:none}.bell p{flex:1}.bell .thin{flex:none}.bell:not([hidden])~#talk{height:max(200px,calc(100dvh - 436px))}#talk{height:max(220px,calc(100dvh - 370px));overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:26px;background:var(--field)}#talk:empty::after{content:"첫 말을 걸어 보세요";margin:auto;color:var(--dim)}#talk h3{margin:12px auto 6px;font-weight:400;font-size:14px;color:var(--dim)}#talk .old{align-self:center;min-height:44px;padding:0 16px;color:var(--dim);font-size:15px}
 .say{display:grid;justify-items:start;max-width:84%;align-self:flex-start}.say.me{align-self:flex-end;justify-items:end}.say small{font-size:14px;color:var(--dim);margin:6px 8px 2px}.say p{margin:0;min-width:0;padding:9px 15px;border-radius:20px;background:var(--line);color:var(--ink);font-size:17px;line-height:1.4;overflow-wrap:anywhere;word-break:keep-all;white-space:pre-wrap}.say.me p{background:var(--pop);color:#1b1a18}.say>div{display:flex;align-items:flex-end;gap:2px}.say.me>div{flex-direction:row-reverse}.say time{font-size:12px;color:var(--dim);padding:0 5px 3px;white-space:nowrap;flex:none}.say button{min-width:32px;height:38px;color:var(--dim);font-size:13px;flex:none}
 #talkF,#linkF{flex-wrap:nowrap}#talkF input,#linkF input{flex:1;min-width:0}#talkF button,#linkF button{flex:none}
 #pics h2{font-size:18px;font-weight:400;margin:14px 2px 8px}#pics h2:first-child{margin-top:0}#pics h2 small{color:var(--dim);font-size:14px;margin-left:8px}#pics .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#pics .shots button{aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--field)}#pics .shots img{display:block;width:100%;height:100%;object-fit:cover;color:transparent}#pics ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}#pics li{display:flex;align-items:center;border-radius:22px;background:var(--field)}#pics li a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 14px 8px 8px;color:inherit;text-decoration:none}#pics li img,#pics li svg{flex:none;width:84px;height:48px;border-radius:14px;object-fit:cover;background:var(--line)}#pics li svg{width:48px;padding:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}#pics li span{display:grid;min-width:0;overflow-wrap:anywhere;line-height:1.3}#pics li small{font-size:14px;color:var(--dim)}#pics li button{width:44px;height:44px;flex:none;color:var(--dim)}
@@ -143,7 +143,7 @@ header>div,main{max-width:none}main{padding:12px 24px 14px}#grid{grid-template-r
 <div id="w-people" class="part"><ul id="people"></ul><div class="acts"><button class="big" id="call">친구 초대하기</button><button class="thin" id="quit">그룹 나가기</button></div><p id="code"></p></div>
 <div id="w-names" class="part" hidden><div class="when"><button id="gPrev" aria-label="이전"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><b id="gWhen"></b><button id="gNext" aria-label="다음"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button><span><button id="gM">월</button><button id="gY">년</button></span></div>
 <ol id="gTop" class="podium"></ol><ol id="gRest" class="ranks"></ol><p id="gNone" class="none">이때는 아무도 이름을 적지 않았습니다</p></div>
-<div id="w-talk" class="part" hidden><div id="talk" role="log" aria-label="채팅" tabindex="0"></div><form id="talkF"><input id="word" aria-label="보낼 말" placeholder="하고 싶은 말" autocomplete="off" maxlength="500" enterkeyhint="send"><button class="big">보내기</button></form></div>
+<div id="w-talk" class="part" hidden><div class="bell"><p></p><button class="thin"></button></div><div id="talk" role="log" aria-label="채팅" tabindex="0"></div><form id="talkF"><input id="word" aria-label="보낼 말" placeholder="하고 싶은 말" autocomplete="off" maxlength="500" enterkeyhint="send"><button class="big">보내기</button></form></div>
 <div id="w-pics" class="part" hidden><button class="big" id="addPics">사진 올리기</button><form id="linkF"><input id="link" aria-label="영상이나 링크" placeholder="이름과 영상 링크" autocomplete="off" maxlength="500"><button class="big">추가</button></form><p>그룹 사람들이 캘린더와 채팅에 넣은 사진, 영상, 링크도 여기에 모입니다.</p><div id="pics"></div><button class="thin" id="morePics" hidden>지난 자료 더 보기</button></div></div>
 <div id="join" class="page" style="padding:0;margin:0;width:100%"><p>그룹에 들어가면 <b style="color:var(--ink);font-weight:400">내 캘린더에 적은 이름과 링크, 사진이 모두</b> 그룹 사람들에게 보입니다. 고치거나 지우는 것은 나만 할 수 있습니다.</p>
 <h2>초대 코드로 들어가기</h2><form id="joinF"><input id="jcode" aria-label="초대 코드" placeholder="초대 코드 8자" autocomplete="off" autocapitalize="characters" maxlength="12" required><button class="big">들어가기</button></form>
@@ -152,6 +152,7 @@ header>div,main{max-width:none}main{padding:12px 24px 14px}#grid{grid-template-r
 <dialog id="photo"><img id="big" alt=""><p id="by"></p><div><button class="thin" id="unpic">사진 지우기</button><button class="big" id="unview">닫기</button></div></dialog>
 <div id="set" hidden><header><div><button id="backS" class="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>달력</button><div class="row"><h1>설정</h1></div></div></header>
 <div class="page"><h2>테마</h2><div id="themes"></div>
+<h2>채팅 알림</h2><div class="bell"><p></p><button class="thin"></button></div>
 <h2>설치 QR</h2><p>휴대폰 카메라로 찍으면 누구나 꿀렁카우를 설치할 수 있습니다.</p><img id="qr" src="qr.png" width="240" height="240" alt="꿀렁카우 설치 화면으로 가는 QR 코드"><div class="acts"><button class="thin" id="send">설치 링크 보내기</button><button class="thin" id="here">이 기기에 설치하기</button></div>
 <h2>업데이트</h2><p id="ver"></p><button class="big" id="renew" style="justify-self:start">업데이트 확인하기</button>
 <h2>내 계정</h2><form id="nickF"><input id="nick" aria-label="내 별명" maxlength="12" required><button class="thin" style="height:52px;border-radius:26px">별명 바꾸기</button></form><div class="acts"><button class="thin" id="out">로그아웃</button><button class="thin" id="bye">탈퇴하기</button></div></div></div>
@@ -610,7 +611,7 @@ function drawTalk(end){
 }
 async function openTalk(){
   const g=room.id; if($('talk').dataset.g!==g){talk=[];older=false;$('talk').replaceChildren();$('talk').dataset.g=g}
-  const d=await ask(msgs(g).order('id',{ascending:false}).limit(50)); if(!still(g,'talk'))return; older=d.length===50; talk=d.reverse(); drawTalk(true);
+  const d=await ask(msgs(g).order('id',{ascending:false}).limit(50)); if(!still(g,'talk'))return; older=d.length===50; talk=d.reverse(); drawTalk(true); hushBell();
 }
 async function hear(){
   if(listening||document.hidden||$('crew').hidden||!room||now!=='talk')return; listening=true; const g=room.id;
@@ -618,7 +619,38 @@ async function hear(){
   catch(e){console.error(e)}finally{listening=false}
 }
 setInterval(hear,4000);
-$('talkF').onsubmit=e=>{e.preventDefault();const body=$('word').value.trim();if(!body)return;act($('talkF').lastChild,async()=>{await ask(sb.from('messages').insert({group_id:room.id,body}));if($('word').value.trim()===body)$('word').value='';$('word').focus();await hear();$('talk').scrollTop=$('talk').scrollHeight})};
+$('talkF').onsubmit=e=>{e.preventDefault();const body=$('word').value.trim();if(!body)return;act($('talkF').lastChild,async()=>{const [m]=await ask(sb.from('messages').insert({group_id:room.id,body}).select('id'));sb.functions.invoke('push',{body:{id:m.id}}).catch(console.error);if($('word').value.trim()===body)$('word').value='';$('word').focus();await hear();$('talk').scrollTop=$('talk').scrollHeight})};
+
+// 새 글 알림. 아이폰은 홈 화면에 추가한 앱에서만 된다
+const VAPID='BJ7ggt9_cp6D1TL9-76rbhVRJHqM0LBjdg-g2pXAcfBWHGs2e-t2WYQK5WbBzurzJ46_42NT9G9huj9TOMa4Wyg', canBell='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+let worker=null, belled=false;
+const hushBell=()=>worker?.getNotifications?.({tag:room?.id}).then(ns=>ns.forEach(n=>n.close())).catch(console.error);
+const sheet=()=>worker?.pushManager.getSubscription();
+function drawBell(){
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1, no=canBell&&Notification.permission==='denied';
+  const [t,b,f]=!canBell?ios&&!inApp?['아이폰은 홈 화면에 추가한 꿀렁카우에서 알림을 켤 수 있습니다.','추가하는 법',getApp]:['이 기기에서는 알림을 받을 수 없습니다. 휴대폰에서 켜 주세요.']
+    :belled?['새 글이 오면 이 기기로 알립니다.','알림 끄기',async()=>{await bellOff();done('알림을 껐습니다')}]
+    :no?['알림이 막혀 있습니다. 휴대폰 설정에서 꿀렁카우(또는 브라우저)의 알림을 허용한 뒤 다시 열어 주세요.']
+    :['새 글이 오면 휴대폰으로 알려 드립니다.','알림 켜기',bellOn];
+  for(const box of document.querySelectorAll('.bell')){const [p,x]=box.children;p.textContent=t;x.hidden=!b;x.textContent=b||'';x.onclick=b?()=>act(x,f):null;if(box.closest('#w-talk'))box.hidden=belled||!canBell&&!(ios&&!inApp)}
+}
+const tellBell=s=>{const j=s.toJSON();return ask(sb.rpc('push_on',{p_endpoint:j.endpoint,p_key:j.keys.p256dh,p_auth:j.keys.auth}))};
+async function bellOn(){
+  // 허락은 누른 그 순간에 물어야 한다
+  if(await Notification.requestPermission()!=='granted'){drawBell();return}
+  worker??=await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+  const raw=atob(VAPID.replace(/-/g,'+').replace(/_/g,'/')), s=await sheet()||await worker.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(raw,c=>c.charCodeAt(0))});
+  await tellBell(s); belled=true; drawBell(); done('알림을 켰습니다');
+}
+async function bellOff(){const s=await sheet(); if(s){await ask(sb.from('pushes').delete().eq('endpoint',s.endpoint));await s.unsubscribe()} belled=false; drawBell()}
+// 같은 기기에서 계정을 바꿔도 지금 계정의 알림이 오도록 켤 때마다 다시 알린다
+async function bellStart(){
+  drawBell(); if(!canBell)return; worker=await navigator.serviceWorker.register('sw.js');
+  const s=await sheet(); if(s&&Notification.permission==='granted'){await tellBell(s);belled=true;drawBell()}
+}
+async function goTalk(g){if(!me)return; if(guest)visitor(null); closeDay(); now='talk'; await crew(g); show('crew')}
+if(canBell)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{}; if(d.ask)e.ports[0].postMessage(!document.hidden&&!$('crew').hidden&&now==='talk'&&room?.id===d.ask); else if(d.go)goTalk(d.go).catch(sorry)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('crew').hidden&&now==='talk'){hear();hushBell()}});
 
 // 자료방. 여기 올린 것, 그룹 사람들의 캘린더, 채팅에 든 사진과 링크를 날짜별로 모은다
 let pics=[];
@@ -704,14 +736,15 @@ setInterval(auto,60000); document.addEventListener('visibilitychange',auto);
 $('here').onclick=()=>getApp();
 $('out').onclick=()=>act($('out'),async()=>{await flush();
   if(Object.keys(dirty).length&&!confirm('아직 저장하지 못한 기록이 있습니다. 이 기기에서 다시 로그인하면 이어서 저장합니다. 로그아웃할까요?'))return;
-  await sb.auth.signOut({scope:'local'});location.reload()});
+  await bellOff().catch(console.error); await sb.auth.signOut({scope:'local'});location.reload()});
 $('bye').onclick=()=>{const t=prompt(`탈퇴하면 내 기록과 사진, 반응, 그룹에 쓴 글과 올린 사진이 모두 지워지고 되돌릴 수 없습니다.\n탈퇴하려면 내 아이디 ${me.handle} 를 적어 주세요.`);if(t===null)return;
   if(t.trim().toLowerCase()!==me.handle){done('아이디가 달라서 탈퇴하지 않았습니다');return}
   act($('bye'),async()=>{for(let f;(f=await mine()).length;)await ask(bin().remove(f.map(x=>me.id+'/'+x.name))); for(const g of await ask(sb.from('groups').select('id')))if(await alone(g.id))await empty(g.id);
     for(let f;(f=await ask(sb.from('files').select('id,group_id').eq('user_id',me.id).limit(400))).length;){await ask(sbin().remove(f.flatMap(x=>[pathOf(x)+'.jpg',pathOf(x)+'_s.jpg'])));await ask(sb.from('files').delete().in('id',f.map(x=>x.id)))}
-    await ask(sb.rpc('delete_me'));dirty={};try{localStorage.removeItem(KEY)}catch{}await sb.auth.signOut({scope:'local'});location.reload()})};
+    await bellOff().catch(console.error); await ask(sb.rpc('delete_me'));dirty={};try{localStorage.removeItem(KEY)}catch{}await sb.auth.signOut({scope:'local'});location.reload()})};
 
 // 초대 링크로 오면 로그인한 뒤 코드가 채워진 화면을 연다. 들어가기는 본인이 누른다
+const fromBell=/^#chat=([0-9a-f-]{36})$/.exec(location.hash)?.[1];
 const invite=/^#g=([a-z0-9]{8})$/i.exec(location.hash)?.[1];
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#g='))location.reload()});
 let fresh=!!invite;
@@ -766,8 +799,9 @@ async function start(){
   save=(k,r)=>ask(r.memo.trim()?sb.from('days').upsert({user_id:id,day:k,memo:r.memo}):sb.from('days').delete().match({user_id:id,day:k}));
   ready=true; for(const i of['memo','add'])$(i).disabled=false;
   say(''); show('home'); grid(); panel(); if(Object.keys(dirty).length)flush();
-  sweep().catch(console.error); auto();
+  sweep().catch(console.error); auto(); bellStart().catch(console.error);
   try{const n=sessionStorage.getItem('kkulleong-new'); if(n){sessionStorage.removeItem('kkulleong-new');say('새 버전으로 바뀌었습니다'+(n.trim()?': '+n:''));hush=setTimeout(say,5000,'')}}catch{}
+  if(fromBell){history.replaceState(null,'',location.pathname);await goTalk(fromBell)}
   if(invite){history.replaceState(null,'',location.pathname);await crew('');$('jcode').value=invite.toUpperCase();show('crew')}
 }
 const boot=()=>start().catch(e=>{console.error(e);say('연결하지 못했습니다. 다시 연결하는 중입니다',true);setTimeout(boot,5000)});
