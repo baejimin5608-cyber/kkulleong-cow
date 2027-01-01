@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <title>꿀렁카우</title>
 <meta name="description" content="날마다 이름을 적고, 친구와 그룹을 만들어 서로의 캘린더에 놀러 가는 달력">
-<meta name="version" content="2027.01.01-2029"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
+<meta name="version" content="2027.01.01-2031"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="꿀렁카우">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
@@ -508,10 +508,22 @@ const pass=async(text,url,t)=>{if(navigator.share)return navigator.share({text,u
 $('send').onclick=()=>act($('send'),()=>pass('꿀렁카우 설치하기',location.href.split(/[?#]/)[0]+'#app','설치 링크를 복사했습니다. 친구에게 붙여 넣으세요'));
 // 버전은 올리기.sh 가 올릴 때마다 새로 찍는다
 const VER=document.querySelector('meta[name=version]').content; $('ver').textContent=`지금 버전 ${VER}`;
-$('renew').onclick=()=>act($('renew'),async()=>{say('새 버전이 있는지 보는 중');
-  const r=await fetch(location.pathname,{cache:'reload'}), v=r.ok&&/<meta name="version" content="2027.01.01-2029"]+)"/.exec(await r.text())?.[1]; if(!v)throw Error('version');
-  if(v===VER)return done('이미 최신 버전입니다');
-  await flush(); say('새 버전으로 바꾸는 중'); location.reload()});
+// 새 쪽을 미리 받아 두고 다시 연다. 아직 옛 쪽이 오면 그대로 둔다
+async function renew(){
+  const r=await fetch(location.pathname,{cache:'reload'}), v=r.ok&&/<meta name="version" content="2027.01.01-2031"]+)"/.exec(await r.text())?.[1]; if(!v)throw Error('version');
+  if(v<=VER)return false;
+  await flush(); say('새 버전으로 바꾸는 중'); location.reload(); return true;
+}
+$('renew').onclick=()=>act($('renew'),async()=>{say('새 버전이 있는지 보는 중'); if(!await renew())done('이미 최신 버전입니다')});
+// 달력이나 로그인 화면에서 아무것도 안 적고 있을 때만 저절로 바꾼다
+const idle=()=>!Object.keys(dirty).length&&(!$('home').hidden?!guest&&!card.classList.contains('open'):!$('login').hidden&&!$('enterB').disabled&&!['lid','lpw','lnick'].some(i=>$(i).value));
+let looking=false;
+async function auto(){
+  if(looking||document.hidden||!idle())return; looking=true;
+  try{const r=await fetch('version.txt',{cache:'no-store'}); if(r.ok&&(await r.text()).trim()>VER&&idle())await renew()}
+  catch(e){console.error(e)}finally{looking=false}
+}
+setInterval(auto,60000); document.addEventListener('visibilitychange',auto);
 $('here').onclick=()=>getApp();
 $('out').onclick=()=>act($('out'),async()=>{await flush();
   if(Object.keys(dirty).length&&!confirm('아직 저장하지 못한 기록이 있습니다. 이 기기에서 다시 로그인하면 이어서 저장합니다. 로그아웃할까요?'))return;
