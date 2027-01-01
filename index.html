@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <!-- 정해 둔 곳 말고는 코드를 받지도, 자료를 보내지도 못한다. sha256 은 올리기.sh 가 채운다 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u3Fbg/hB4KEJo8QArdhvjLdfKYF0wvWckCkQgmL0yiM=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com https://aemouseuuixspfqhqppx.supabase.co; connect-src 'self' https://aemouseuuixspfqhqppx.supabase.co; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g2yB/PmDaCOgSQn298KYE4XEhL0Lm2obrefJHGFPbkQ=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com https://aemouseuuixspfqhqppx.supabase.co; connect-src 'self' https://aemouseuuixspfqhqppx.supabase.co; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'"><meta name="referrer" content="no-referrer">
 <title>꿀렁카우</title>
 <meta name="description" content="날마다 이름을 적고, 친구와 그룹을 만들어 서로의 캘린더에 놀러 가는 달력">
-<meta name="version" content="2027.01.01-2313"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
+<meta name="version" content="2027.01.01-2317"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="꿀렁카우">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
@@ -127,7 +127,10 @@ h2{font-size:52px;line-height:1;margin:0}h2 small{font-size:17px;color:var(--dim
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:359px){#people b{font-size:18px}#people .go{gap:8px;padding-left:8px}#people .go svg{width:58px;height:42px}#people .thin{padding:0 10px}h1{font-size:36px}header #rank,header #crewB{padding:0 11px;margin-right:4px}#prev,#next{min-width:34px}#years button{min-width:36px}#year{font-size:15px;white-space:nowrap}#now{padding:0 2px;min-width:36px}#streak{padding:0 4px;gap:2px}#streak svg{width:28px;height:20px}#streak small{display:none}#grid button{padding:1px 2px 0;line-height:17px;border-radius:13px}.n{right:3px;top:1px}.m{gap:1px;font-size:12px;line-height:15px}.today .d{background:none;color:var(--ink);padding:0 3px;text-decoration:underline 2px;text-underline-offset:2px}}
 #home:not([hidden]),main,#cal{display:flex;flex-direction:column}#home{min-height:100dvh}main,#cal,#grid{flex:1}main{width:100%;padding-bottom:16px}
-#grid{grid-template-rows:repeat(6,minmax(88px,1fr));max-height:660px}@media(max-width:359px){#grid{grid-template-rows:repeat(6,minmax(76px,1fr))}}#grid button{aspect-ratio:auto}
+/* 휴대폰은 정사각형. 낮아진 칸에 숫자 한 줄, 이름 두 줄을 넣고 나머지는 +로 센다 */
+@media(max-width:699px){#grid{align-content:start;row-gap:8px}#grid .m{inset:18px 0 0;gap:0;padding:0 1px;font-size:12px;line-height:14px}.m :nth-child(n+3){display:none}#grid .under .m{align-content:start;padding-bottom:0}#grid .many{display:none}#grid .n{font-size:11px;line-height:17px;right:4px;top:2px}#grid .r{right:3px!important;left:auto!important;top:3px;bottom:auto;font-size:8px;line-height:15px;letter-spacing:-.08em}#grid .today .d{padding:0 2px}#grid .few~.r{right:17px!important;width:10px;overflow:hidden;white-space:nowrap}.sit{width:26px}}
+@media(max-width:389px){#grid .m{inset:16px 0 0;font-size:11px;line-height:13px}#grid .few~.r{display:none}}@media(max-width:359px){#grid .m{inset:15px 0 0;font-size:10px;line-height:11px}}
+@media(min-width:700px){#grid button{aspect-ratio:auto}.few{display:none}}
 #card{display:none}#card.open{display:flex;flex-direction:column;position:fixed;z-index:2;left:14px;right:14px;top:max(10dvh,96px);max-height:calc(96dvh - max(10dvh,96px));max-width:440px;margin:auto;padding:20px 18px 18px;border:1px solid var(--line);border-radius:34px;background:color-mix(in srgb,var(--top) 70%,var(--bg));transform-origin:0 0;will-change:transform}
 #card #list{overflow:auto;flex:0 1 auto;min-height:48px}#card form,#undo{flex:none}@media(pointer:coarse){#card.open:has(input:focus){max-height:42dvh}}
 @media(min-width:700px){#home header{position:relative}#title{margin-right:auto}#mid{position:absolute;left:50%;bottom:0;width:112px;margin-left:-56px}#mid svg{max-width:none}header{padding:14px 24px 12px}h1{font-size:46px;margin-top:6px}
@@ -215,7 +218,7 @@ function grid(){
     b.setAttribute('aria-label',`${m+1}월 ${i}일${names.length?', '+names.join(', '):''}`);
     b.append(span('d '+(d.getDay()===0?'sun':d.getDay()===6?'sat':''),i));
     if(k===today){const c=span('sit live','');c.innerHTML=cow(names.length?'hi':'zz',{peek:1});b.append(c)}
-    if(names.length>3)b.append(span('n','+'+(names.length-3)));
+    if(names.length>2)b.append(span('n few','+'+(names.length-2))); if(names.length>3)b.append(span('n many','+'+(names.length-3)));
     if(photo)b.dataset.pic=spot(photo,true);
     if(names.length){const m=span('m','');m.append(...names.map((n,i)=>span(ls[i].search(URLS)<0?'':'u',n)));b.append(m)}
     const got=(guest||{reacts}).reacts[k]; if(got){const kinds=[...new Set(got.map(x=>x.kind))]; b.append(span('r',kinds.slice(0,3).map(x=>KINDS[x]?.[0]).join(''))); b.setAttribute('aria-label',b.getAttribute('aria-label')+`, 반응 ${got.length}개`)}
