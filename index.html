@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <!-- 정해 둔 곳 말고는 코드를 받지도, 자료를 보내지도 못한다. sha256 은 올리기.sh 가 채운다 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-agjgDih9GCj87LsMWOOTbCbMFkrUsiLJIEFchAXWpXU=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com https://aemouseuuixspfqhqppx.supabase.co; connect-src 'self' https://aemouseuuixspfqhqppx.supabase.co; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u3Fbg/hB4KEJo8QArdhvjLdfKYF0wvWckCkQgmL0yiM=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com https://aemouseuuixspfqhqppx.supabase.co; connect-src 'self' https://aemouseuuixspfqhqppx.supabase.co; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'"><meta name="referrer" content="no-referrer">
 <title>꿀렁카우</title>
 <meta name="description" content="날마다 이름을 적고, 친구와 그룹을 만들어 서로의 캘린더에 놀러 가는 달력">
-<meta name="version" content="2027.01.01-2303"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
+<meta name="version" content="2027.01.01-2313"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="꿀렁카우">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
@@ -100,7 +100,7 @@ h2{font-size:52px;line-height:1;margin:0}h2 small{font-size:17px;color:var(--dim
 [hidden]{display:none!important}
 .who{display:flex;align-items:center;gap:12px;margin-bottom:10px}.who b{font-weight:400;font-size:20px;overflow-wrap:anywhere}
 .guest #form,.guest #undo,.guest #crewB,.guest #gear{display:none}
-#fresh{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;margin-bottom:12px;border-radius:30px;background:color-mix(in srgb,var(--pop) 20%,var(--bg))}#fresh p{margin:0;flex:1;line-height:1.3}#fresh small{display:block;font-size:14px;color:var(--dim)}#fresh button{height:44px;padding:0 18px;border-radius:22px;background:var(--pop);color:#1b1a18;flex:none}.guest #fresh{display:none}
+#fresh,.note{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;margin-bottom:12px;border-radius:30px;background:color-mix(in srgb,var(--pop) 20%,var(--bg))}#fresh p,.note p{margin:0;flex:1;line-height:1.3}#fresh small{display:block;font-size:14px;color:var(--dim)}#fresh button,.note button{height:44px;padding:0 18px;border-radius:22px;background:var(--pop);color:#1b1a18;flex:none}[hidden].note{display:none}.note .later{background:none;color:var(--dim);padding:0 6px}#rc{border:1px solid var(--line);border-radius:34px;padding:24px 20px;max-width:min(400px,calc(100vw - 28px));background:var(--top);color:var(--ink);text-align:center}#rc::backdrop{background:#000000c0}#rc h2{margin:0}#rc p{margin:12px 0;color:var(--dim);line-height:1.4}#rcV{display:block;padding:18px 8px;border-radius:24px;background:var(--bg);font-weight:400;font-size:clamp(16px,5.5vw,25px);letter-spacing:.04em;white-space:nowrap;-webkit-user-select:all;user-select:all}#rc .acts{justify-content:center}#rc .thin{height:52px;border-radius:26px}.guest #fresh,.guest .note{display:none}
 #gear,#crewB{position:relative}#gear.dot::after,#crewB.dot::after{content:"";position:absolute;right:8px;top:8px;width:10px;height:10px;border-radius:50%;background:#ff5a5f;border:2px solid var(--top)}
 .r{position:absolute;right:5px;bottom:4px;font-size:10px;line-height:13px;font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}
 #react{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;flex:none}#react:empty{display:none}
@@ -138,7 +138,7 @@ header>div,main{max-width:none}main{padding:12px 24px 14px}#grid{grid-template-r
 </style></head><body>
 <div id="load" class="live"></div><div id="home" hidden><header><div><div id="visit" class="who" hidden><button id="leaveV" class="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>그룹</button><b id="whose"></b></div><div class="row"><div id="years"><button id="prevY" aria-label="이전 해"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><b id="year"></b><button id="nextY" aria-label="다음 해"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button></div><button id="streak" class="live"></button><button id="now">오늘</button><button id="gear" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3h3.4l.5 2.5 1.8 1 2.4-.8 1.7 2.9-1.9 1.7v2.4l1.9 1.7-1.7 2.9-2.4-.8-1.8 1-.5 2.5h-3.4l-.5-2.5-1.8-1-2.4.8-1.7-2.9 1.9-1.7v-2.4L3.9 8.6l1.7-2.9 2.4.8 1.8-1z"/><circle cx="12" cy="11.5" r="3"/></svg></button></div>
 <div class="row"><h1 id="title"></h1><div id="mid" class="live"></div><button id="crewB">그룹</button><button id="rank">순위</button><button id="prev" aria-label="이전 달"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><button id="next" aria-label="다음 달"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button></div></div></header>
-<main><div id="fresh" hidden><p>새 버전이 있습니다<small id="what"></small></p><button id="now2">업데이트</button></div><div id="cal"><div id="week"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div><div id="grid"></div></div>
+<main><div id="fresh" hidden><p>새 버전이 있습니다<small id="what"></small></p><button id="now2">업데이트</button></div><div id="rcAsk" class="note" hidden><p>비밀번호를 잊을 때 쓸 복구 코드를 받아 두세요</p><button class="later" id="rcL">나중에</button><button id="rcG">받기</button></div><div id="cal"><div id="week"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div><div id="grid"></div></div>
 <section id="card" role="dialog" aria-modal="true" aria-labelledby="day"><div id="pet"></div><div class="row"><h2 id="day"></h2><button id="close" aria-label="닫기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
 <form id="form"><input id="memo" aria-label="이름이나 링크" placeholder="이름이나 링크" autocomplete="off" enterkeyhint="done" disabled><button id="add" disabled>추가</button></form>
 <ul id="list"></ul><div id="react"></div><button id="undo" hidden>지운 이름 되돌리기</button>
@@ -146,8 +146,9 @@ header>div,main{max-width:none}main{padding:12px 24px 14px}#grid{grid-template-r
 </div><p id="state" role="status">불러오는 중</p>
 <main id="login" class="page" hidden><div id="face" class="live"></div><h1>꿀렁카우</h1><p id="hello"></p>
 <form id="enter"><input id="lid" aria-label="아이디" placeholder="아이디 (영어 소문자·숫자)" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required>
+<input id="lcode" aria-label="복구 코드" placeholder="복구 코드 16자" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" hidden>
 <input id="lpw" type="password" aria-label="비밀번호" placeholder="비밀번호 (8자 이상)" minlength="8" required><input id="lnick" aria-label="별명" placeholder="별명 (친구에게 보입니다)" maxlength="12" autocomplete="nickname">
-<p id="lost">비밀번호를 잊으면 되찾을 수 없으니 꼭 적어 두세요.</p><button class="big" id="enterB"></button></form><button class="thin" id="flip"></button><button class="thin" id="how">앱으로 설치하기</button></main>
+<p id="lost">비밀번호를 잊을 때 쓰는 복구 코드를 가입한 뒤에 드립니다.</p><button class="big" id="enterB"></button></form><button class="thin" id="flip"></button><button class="thin" id="forgot"></button><button class="thin" id="how">앱으로 설치하기</button></main>
 <main id="get" class="page" hidden><div class="pic live"></div><h1>꿀렁카우</h1><p id="why"></p><button class="big" id="put"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>다운로드</button><ol id="steps" hidden></ol><button class="thin" id="skip">설치 없이 바로 시작하기</button></main><div id="point" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M12 4v15M5 12l7 7 7-7"/></svg></div>
 <div id="crew" hidden><header><div><button id="backC" class="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>달력</button><div class="row"><h1>그룹</h1></div></div></header>
 <div class="page"><div id="tabs"></div>
@@ -161,6 +162,7 @@ header>div,main{max-width:none}main{padding:12px 24px 14px}#grid{grid-template-r
 <h2>초대 코드로 들어가기</h2><p id="wait">코드가 맞으면 방장에게 신청이 갑니다. 방장이 들여보내 주면 들어갑니다.</p><form id="joinF"><input id="jcode" aria-label="초대 코드" placeholder="초대 코드 8자" autocomplete="off" autocapitalize="characters" maxlength="12" required><button class="big">신청하기</button></form>
 <h2>새 그룹 만들기</h2><form id="makeF"><input id="gname" aria-label="그룹 이름" placeholder="그룹 이름" autocomplete="off" maxlength="20" required><button class="big">만들기</button></form></div>
 </div></div>
+<dialog id="rc" aria-labelledby="rcT"><h2 id="rcT">복구 코드</h2><p>비밀번호를 잊으면 이 코드로 새로 정할 수 있습니다. 화면을 캡처하거나 적어 두세요.</p><b id="rcV"></b><p>이 코드를 아는 사람은 내 계정에 들어올 수 있으니 남에게 보여 주지 마세요. 이 창을 닫으면 다시 볼 수 없습니다.</p><div class="acts"><button class="thin" id="rcC">복사하기</button><button class="big" id="rcX">적어 두었습니다</button></div></dialog>
 <dialog id="photo"><img id="big" alt=""><p id="by"></p><div><button class="thin" id="unpic">사진 지우기</button><button class="big" id="unview">닫기</button></div></dialog>
 <div id="set" hidden><header><div><button id="backS" class="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg><span id="backT">달력</span></button><div class="row"><h1>설정</h1></div></div></header>
 <div class="page"><h2 id="dressH">내 꿀렁카우</h2><div id="mine" class="live"></div><div id="dress"></div>
@@ -169,6 +171,7 @@ header>div,main{max-width:none}main{padding:12px 24px 14px}#grid{grid-template-r
 <h2>채팅 알림</h2><div class="bell"><p></p><button class="thin"></button></div>
 <h2>설치 QR</h2><p>휴대폰 카메라로 찍으면 누구나 꿀렁카우를 설치할 수 있습니다.</p><img id="qr" src="qr.png" width="240" height="240" alt="꿀렁카우 설치 화면으로 가는 QR 코드"><div class="acts"><button class="thin" id="send">설치 링크 보내기</button><button class="thin" id="here">이 기기에 설치하기</button></div>
 <h2>업데이트</h2><p id="ver"></p><button class="big" id="renew" style="justify-self:start">업데이트 확인하기</button>
+<h2>복구 코드</h2><p id="rcW"></p><button class="thin" id="rcN">복구 코드 받기</button>
 <h2>내 계정</h2><form id="nickF"><input id="nick" aria-label="내 별명" maxlength="12" required><button class="thin" style="height:52px;border-radius:26px">별명 바꾸기</button></form><div class="acts"><button class="thin" id="out">로그아웃</button><button class="thin" id="bye">탈퇴하기</button></div></div></div>
 <div id="run" hidden><header><div><button id="home2" class="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>달력</button><div><button id="lvB">단계</button><button id="dressR">꾸미기</button></div></div></header><section><div id="splash"></div><h1 id="days"></h1><p id="level"></p><p id="cheer"></p><p id="goal"></p></section></div>
 <div id="levels" hidden><header><div><button id="backL" class="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>꿀렁카우</button><div class="row"><h1>단계</h1></div></div></header><div class="page"><p>이번 달에 이름을 하나 적을 때마다 한 단계씩 오릅니다. 새 달이 되면 처음부터 다시 시작합니다. 우유는 연속 일수가 길수록 커집니다.</p>
@@ -580,6 +583,7 @@ const ask=async q=>{const {data,error}=await q; if(error)throw error; return dat
 const show=id=>{for(const x of['home','run','levels','board','crew','login','get','set','load'])$(x).hidden=x!==id; if(id!=='get')$('point').hidden=true; scrollTo(0,0)};
 const WHY={store_full:'사진 창고가 가득 찼습니다. 앱을 만든 사람에게 알려 주세요',db_full:'서버가 가득 찼습니다. 앱을 만든 사람에게 알려 주세요',pics_today:'오늘 올릴 수 있는 만큼 다 올렸습니다. 내일 다시 올려 주세요',talk_today:'오늘 보낼 수 있는 만큼 다 보냈습니다. 내일 다시 해 주세요',my_pics:'캘린더 사진이 가득 찼습니다. 안 보는 사진을 지우고 올려 주세요',group_pics:'이 그룹 자료방이 가득 찼습니다. 안 보는 사진을 지우고 올려 주세요',no_ask:'이미 처리된 신청입니다',they_many:'이 사람은 그룹이 10개라 더 들어올 수 없습니다',not_head:'방장만 할 수 있습니다',link:'링크 주소가 없습니다. 주소를 붙여 넣어 주세요',slow:'조금 천천히 보내 주세요',photo:'이 사진은 열 수 없습니다. 다른 사진으로 해 주세요',moved:'그 사이 이름이 바뀌어 사진을 붙이지 못했습니다. 다시 해 주세요',unsaved:'아직 저장 중인 것이 있습니다. 저장된 뒤 다시 눌러 주세요',no_group:'그런 초대 코드가 없습니다. 다시 확인해 주세요',too_many_tries:'초대 코드를 너무 많이 틀렸습니다. 한 시간 뒤 다시 해 주세요',easy:'너무 쉬운 비밀번호입니다. 아이디가 들어가지 않은 다른 것으로 해 주세요',too_many_groups:'그룹은 10개까지 들어갈 수 있습니다',group_full:'이 그룹은 30명이 꽉 찼습니다',
   handle:'아이디는 영어 소문자, 숫자, 밑줄로 3~20자입니다',nick:'별명은 1~12자로 적어 주세요',password:'비밀번호는 8자 이상으로, 쉬운 것은 피해 주세요',taken:'이미 있는 아이디입니다. 다른 아이디로 해 주세요',
+  recover:'아이디나 복구 코드가 맞지 않습니다',recover_many:'복구 코드를 너무 많이 틀렸습니다. 한 시간 뒤 다시 해 주세요',
   busy:'지금 가입이 몰립니다. 조금 뒤 다시 해 주세요',invalid_credentials:'아이디나 비밀번호가 맞지 않습니다'};
 const sorry=e=>{console.error(e);say(WHY[e?.code]||WHY[e?.message]||'연결하지 못했습니다. 잠시 뒤 다시 해 주세요',true);hush=setTimeout(say,4000,'')};
 // 누르는 동안 두 번 눌리지 않게 막고, 실패하면 까닭을 알린다
@@ -901,7 +905,7 @@ async function renew(){
 }
 $('renew').onclick=()=>act($('renew'),async()=>{say('새 버전이 있는지 보는 중'); if(!await renew())done('이미 최신 버전입니다')});
 // 새 버전이 나오면 알린다. 맥 앱과 로그인 화면은 아무것도 안 적고 있을 때 저절로 바꾸고, 폰은 단추를 누르면 바꾼다
-const idle=()=>!sending&&!Object.keys(dirty).length&&(!$('home').hidden?!guest&&!card.classList.contains('open'):!$('login').hidden&&!$('enterB').disabled&&!['lid','lpw','lnick'].some(i=>$(i).value));
+const idle=()=>!sending&&!Object.keys(dirty).length&&(!$('home').hidden?!guest&&!card.classList.contains('open'):!$('login').hidden&&!$('enterB').disabled&&!['lid','lpw','lnick','lcode'].some(i=>$(i).value));
 let looking=false, news='';
 async function auto(){
   if(looking||document.hidden)return; looking=true;
@@ -926,20 +930,38 @@ $('bye').onclick=()=>{const t=prompt(`탈퇴하면 내 기록과 사진, 반응,
 if(goal)history.replaceState(null,'',location.pathname);
 const invite=/^#g=([a-z0-9]{8})$/i.exec(location.hash)?.[1];
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#g='))location.reload()});
-let fresh=!!invite;
+let fresh=!!invite, lostPw=false;
 function gate(){
   $('hello').textContent=invite?'친구가 그룹에 초대했습니다. '+(fresh?'가입하면 들어갈 수 있습니다.':'로그인하면 들어갈 수 있습니다.'):'날마다 이름을 적고 친구 캘린더에 놀러 가세요.';
   $('lnick').hidden=$('lost').hidden=!fresh; $('lnick').required=fresh; $('lpw').autocomplete=fresh?'new-password':'current-password';
-  $('enterB').textContent=fresh?'가입하기':'로그인'; $('flip').textContent=fresh?'이미 계정이 있습니다':'처음이신가요? 가입하기';
+  $('lcode').hidden=!lostPw; $('lcode').required=lostPw; $('lpw').placeholder=(lostPw?'새 ':'')+'비밀번호 (8자 이상)'; if(lostPw){$('lpw').autocomplete='new-password';$('hello').textContent='가입할 때나 설정에서 받은 복구 코드로 비밀번호를 새로 정합니다.'}
+  $('forgot').textContent=lostPw?'로그인으로 돌아가기':'비밀번호를 잊었습니다'; $('forgot').hidden=fresh; $('flip').hidden=lostPw;
+  $('enterB').textContent=fresh?'가입하기':lostPw?'비밀번호 바꾸기':'로그인'; $('flip').textContent=fresh?'이미 계정이 있습니다':'처음이신가요? 가입하기';
 }
-$('flip').onclick=()=>{fresh=!fresh;gate()};
+$('flip').onclick=()=>{fresh=!fresh;gate()}; $('forgot').onclick=()=>{lostPw=!lostPw;$('lpw').value=$('lcode').value='';gate();$('lid').focus()};
 $('face').innerHTML=cow('hi',{peek:1,skin:lastLook()});
 $('enter').onsubmit=e=>{e.preventDefault();act($('enterB'),async()=>{
   const handle=$('lid').value.trim().toLowerCase(), password=$('lpw').value;
-  if(fresh){const {error}=await sb.functions.invoke('signup',{body:{handle,password,nick:$('lnick').value.trim()}});
+  let code; const joined=fresh, back=lostPw;
+  if(fresh||lostPw){const {data,error}=await sb.functions.invoke('signup',{body:lostPw?{handle,password,code:$('lcode').value}:{handle,password,nick:$('lnick').value.trim()}}); code=data?.code;
     if(error)throw {code:(await error.context?.json?.().catch(()=>null))?.error,message:error.message}}
-  await ask(sb.auth.signInWithPassword({email:handle+'@kkulleong.invalid',password})); $('lpw').value=''; fresh=false; gate();
-  await start()})};
+  await ask(sb.auth.signInWithPassword({email:handle+'@kkulleong.invalid',password})); $('lpw').value=$('lcode').value=''; fresh=lostPw=false; gate();
+  await start(); if(joined)await giveCode(); else if(back){if(code)showCode(code); done('비밀번호를 바꿨습니다. 다른 기기에서는 다시 로그인해야 합니다')}})};
+// 복구 코드. 서버는 알아볼 수 없게 바꾼 것만 갖고 있어서 받는 그때만 보여 줄 수 있다
+const LATER='kkulleong-rc', GOT='복구 코드를 받아 두었습니다. 잃어버렸으면 새로 받으세요. 새로 받으면 전 코드는 쓸 수 없습니다.';
+function showCode(c){$('rcV').textContent=c; $('rcAsk').hidden=true; $('rcW').textContent=GOT; $('rcN').textContent='새 코드 받기'; had=true; $('rc').showModal()}
+let had=false;
+async function giveCode(){showCode(await ask(sb.rpc('new_recovery')))}
+async function codeAsk(){
+  const has=!!await ask(sb.rpc('has_recovery')); if(had)return; had=has; let t=0; try{t=+localStorage.getItem(LATER)||0}catch{}
+  $('rcAsk').hidden=had||Date.now()-t<2592e6; $('rcN').textContent=had?'새 코드 받기':'복구 코드 받기';
+  $('rcW').textContent=had?GOT:'비밀번호를 잊으면 이 코드로 새로 정할 수 있습니다. 아직 받지 않았습니다.';
+}
+$('rcG').onclick=()=>act($('rcG'),giveCode);
+$('rcL').onclick=()=>{$('rcAsk').hidden=true;try{localStorage.setItem(LATER,Date.now())}catch{} done('설정에서 언제든 받을 수 있습니다')};
+$('rcN').onclick=()=>{if(!had||confirm('새 코드를 받을까요? 전에 받은 코드는 쓸 수 없게 됩니다.'))act($('rcN'),giveCode)};
+$('rcC').onclick=()=>act($('rcC'),async()=>{await navigator.clipboard.writeText($('rcV').textContent);$('rcC').textContent='복사했습니다';setTimeout(()=>$('rcC').textContent='복사하기',1500)});
+$('rcX').onclick=()=>$('rc').close(); $('rc').addEventListener('close',()=>{$('rcV').textContent=''});
 // QR 을 찍으면 #app 으로 온다. 단추 설치는 크롬 계열만 되고 아이폰은 홈 화면에 추가하는 길뿐이다
 const inApp=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 let offer=null, guided=false, later=inApp||location.hash!=='#app';
@@ -994,7 +1016,7 @@ async function start(){
     sweep().catch(console.error);
   }
   if(first||cut)say(''); cut=false; if(!goal&&(first||!$('load').hidden))show('home'); if(!guest){grid();if(!document.activeElement?.matches('#list input'))panel()} if(Object.keys(dirty).length)flush();
-  navigator.storage?.persist?.().catch(console.error); knocks().catch(console.error); auto(); bellStart().catch(console.error);
+  navigator.storage?.persist?.().catch(console.error); knocks().catch(console.error); codeAsk().catch(console.error); auto(); bellStart().catch(console.error);
   try{const n=sessionStorage.getItem('kkulleong-new'); if(n){sessionStorage.removeItem('kkulleong-new');say('새 버전으로 바뀌었습니다'+(n.trim()?': '+n:''));hush=setTimeout(say,5000,'')}}catch{}
   if(goal)await goTalk(goal).catch(e=>{goal=null;show('home');sorry(e)});
   if(invite){history.replaceState(null,'',location.pathname);await crew('');$('jcode').value=invite.toUpperCase();show('crew')}
