@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <title>꿀렁카우</title>
 <meta name="description" content="날마다 이름을 적고, 친구와 그룹을 만들어 서로의 캘린더에 놀러 가는 달력">
-<meta name="version" content="2027.01.01-2043"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
+<meta name="version" content="2027.01.01-2058"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="꿀렁카우">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
@@ -81,11 +81,16 @@ h2{font-size:52px;line-height:1;margin:0}h2 small{font-size:17px;color:var(--dim
 #list li>div{flex:1;min-width:0;padding:9px 0;overflow-wrap:anywhere}#list li:has(a){padding-left:3px}#list li>div:has(a){padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px}#list input{flex:1 1 110px;min-width:0;height:44px;padding:0 10px;border:0;border-radius:22px;background:none}#list input::placeholder{color:var(--dim)}#list input:focus-visible{outline-offset:-2px}
 #list a{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:22px;background:var(--pop);color:#1b1a18;font-size:15px;text-decoration:none;white-space:nowrap}
 #list button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--dim)}#list button:hover{color:var(--ink);background:#ffffff1a}
+#list .cam svg{width:22px;height:22px}#list .cam img{width:44px;height:44px;border-radius:16px;object-fit:cover;background:var(--line);color:transparent}#list li:has(.cam img){padding-left:5px;gap:10px}#list li:has(.cam img):has(a){gap:5px}
+#grid button[style*="--p"]{background:linear-gradient(#0000008c,#0000008c),var(--p) center/cover}#grid button[style*="--p"] .m span{color:#fff;text-shadow:0 1px 3px #000}
+#photo{border:0;padding:0;background:none;max-width:100vw;max-height:100dvh;color:var(--ink)}#photo::backdrop{background:#000000e0}#photo img{display:block;max-width:94vw;max-height:78dvh;min-width:120px;min-height:120px;margin:auto;border-radius:26px;background:var(--field)}#photo div{display:flex;justify-content:center;gap:10px;padding:16px}#photo .thin{height:52px;border-radius:26px;background:var(--bg)}
 #list svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 #undo{margin-top:12px;height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);font-size:15px}#undo[hidden]{display:none}
 [hidden]{display:none!important}
 .who{display:flex;align-items:center;gap:12px;margin-bottom:10px}.who b{font-weight:400;font-size:20px;overflow-wrap:anywhere}
 .guest #form,.guest #undo,.guest #crewB,.guest #gear{display:none}
+#fresh{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;margin-bottom:12px;border-radius:30px;background:color-mix(in srgb,var(--pop) 20%,var(--bg))}#fresh p{margin:0;flex:1;line-height:1.3}#fresh small{display:block;font-size:14px;color:var(--dim)}#fresh button{height:44px;padding:0 18px;border-radius:22px;background:var(--pop);color:#1b1a18;flex:none}.guest #fresh{display:none}
+#gear{position:relative}#gear.dot::after{content:"";position:absolute;right:8px;top:8px;width:10px;height:10px;border-radius:50%;background:#ff5a5f;border:2px solid var(--top)}
 .r{position:absolute;right:5px;bottom:4px;font-size:10px;line-height:13px;font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}
 #react{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;flex:none}#react:empty{display:none}
 #react button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--field);font-size:24px;display:grid;place-items:center}#react [aria-pressed=true]{background:color-mix(in srgb,var(--pop) 34%,var(--bg));border-color:var(--pop)}
@@ -114,7 +119,7 @@ header>div,main{max-width:none}main{padding:12px 24px 14px}#grid{grid-template-r
 </style></head><body>
 <div id="load" class="live"></div><div id="home" hidden><header><div><div id="visit" class="who" hidden><button id="leaveV" class="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>그룹</button><b id="whose"></b></div><div class="row"><div id="years"><button id="prevY" aria-label="이전 해"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><b id="year"></b><button id="nextY" aria-label="다음 해"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button></div><button id="streak" class="live"></button><button id="now">오늘</button><button id="gear" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3h3.4l.5 2.5 1.8 1 2.4-.8 1.7 2.9-1.9 1.7v2.4l1.9 1.7-1.7 2.9-2.4-.8-1.8 1-.5 2.5h-3.4l-.5-2.5-1.8-1-2.4.8-1.7-2.9 1.9-1.7v-2.4L3.9 8.6l1.7-2.9 2.4.8 1.8-1z"/><circle cx="12" cy="11.5" r="3"/></svg></button></div>
 <div class="row"><h1 id="title"></h1><button id="crewB">그룹</button><button id="rank">순위</button><button id="prev" aria-label="이전 달"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><button id="next" aria-label="다음 달"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button></div></div></header>
-<main><div id="cal"><div id="week"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div><div id="grid"></div></div>
+<main><div id="fresh" hidden><p>새 버전이 있습니다<small id="what"></small></p><button id="now2">업데이트</button></div><div id="cal"><div id="week"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div><div id="grid"></div></div>
 <section id="card" role="dialog" aria-modal="true" aria-labelledby="day"><div id="pet"></div><div class="row"><h2 id="day"></h2><button id="close" aria-label="닫기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
 <form id="form"><input id="memo" aria-label="이름이나 링크" placeholder="이름이나 링크" autocomplete="off" enterkeyhint="done" disabled><button id="add" disabled>추가</button></form>
 <ul id="list"></ul><div id="react"></div><button id="undo" hidden>지운 이름 되돌리기</button>
@@ -128,10 +133,11 @@ header>div,main{max-width:none}main{padding:12px 24px 14px}#grid{grid-template-r
 <div id="crew" hidden><header><div><button id="backC" class="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>달력</button><div class="row"><h1>그룹</h1></div></div></header>
 <div class="page"><div id="tabs"></div>
 <div id="room" class="page" style="padding:0;margin:0;width:100%"><ul id="people"></ul><div class="acts"><button class="big" id="call">친구 초대하기</button><button class="thin" id="quit">그룹 나가기</button></div><p id="code"></p></div>
-<div id="join" class="page" style="padding:0;margin:0;width:100%"><p>그룹에 들어가면 <b style="color:var(--ink);font-weight:400">내 캘린더에 적은 이름과 링크가 모두</b> 그룹 사람들에게 보입니다. 고치거나 지우는 것은 나만 할 수 있습니다.</p>
+<div id="join" class="page" style="padding:0;margin:0;width:100%"><p>그룹에 들어가면 <b style="color:var(--ink);font-weight:400">내 캘린더에 적은 이름과 링크, 사진이 모두</b> 그룹 사람들에게 보입니다. 고치거나 지우는 것은 나만 할 수 있습니다.</p>
 <h2>초대 코드로 들어가기</h2><form id="joinF"><input id="jcode" aria-label="초대 코드" placeholder="초대 코드 8자" autocomplete="off" autocapitalize="characters" maxlength="12" required><button class="big">들어가기</button></form>
 <h2>새 그룹 만들기</h2><form id="makeF"><input id="gname" aria-label="그룹 이름" placeholder="그룹 이름" autocomplete="off" maxlength="20" required><button class="big">만들기</button></form></div>
 </div></div>
+<dialog id="photo"><img id="big" alt=""><div><button class="thin" id="unpic">사진 지우기</button><button class="big" id="unview">닫기</button></div></dialog>
 <div id="set" hidden><header><div><button id="backS" class="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>달력</button><div class="row"><h1>설정</h1></div></div></header>
 <div class="page"><h2>테마</h2><div id="themes"></div>
 <h2>설치 QR</h2><p>휴대폰 카메라로 찍으면 누구나 꿀렁카우를 설치할 수 있습니다.</p><img id="qr" src="qr.png" width="240" height="240" alt="꿀렁카우 설치 화면으로 가는 QR 코드"><div class="acts"><button class="thin" id="send">설치 링크 보내기</button><button class="thin" id="here">이 기기에 설치하기</button></div>
@@ -143,6 +149,8 @@ header>div,main{max-width:none}main{padding:12px 24px 14px}#grid{grid-template-r
 <script>
 {
 const $=id=>document.getElementById(id), URLS=/(?:https?:\/\/|www\.)\S+|\b(?:[a-z0-9-]+\.)+(?:com|net|org|kr|me|be|io|ai|tv|gg|app|shop|link)\b(?:\/\S*)?/gi;
+// 사진은 저장소에 두고 줄 끝에 {사진:번호} 로 이어 둔다. 화면에 이름을 쓸 때는 늘 plain 으로 떼어 낸다
+const PIC=/\s*\{사진:([0-9a-f-]{36})\}/, plain=l=>l.replace(PIC,'').replace(URLS,'').trim(), picOf=l=>PIC.exec(l)?.[1], spot=(id,small)=>`${(guest||me).id}/${id}${small?'_s':''}.jpg`;
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 // 저장이 끝나지 않은 기록은 화면이 닫혀도 남도록 기기에 들고 있는다
 // shortcut: 못 보낸 기록은 나중에 보내며 덮어쓴다, 두 기기에서 같은 날을 동시에 고치게 되면 버전 비교로 바꾼다
@@ -159,18 +167,19 @@ function grid(){
   const y=month.getFullYear(), m=month.getMonth(), today=key(new Date()), focused=document.activeElement?.dataset?.k;
   $('year').textContent=`${y}년`; $('title').textContent=`${m+1}월`; $('grid').replaceChildren();
   for(let i=1,last=new Date(y,m+1,0).getDate();i<=last;i++){
-    const d=new Date(y,m,i), k=key(d), ls=lines(k), names=ls.map(l=>l.replace(URLS,'').trim()||'이름없음'), b=document.createElement('button');
+    const d=new Date(y,m,i), k=key(d), ls=lines(k), names=ls.map(l=>plain(l)||'이름없음'), photo=ls.map(picOf).find(Boolean), b=document.createElement('button');
     b.dataset.k=k; if(i===1)b.style.gridColumnStart=d.getDay()+1;
     b.className=(k===key(sel)?'sel ':'')+(k===today?'today':''); b.setAttribute('aria-pressed',k===key(sel));
     b.setAttribute('aria-label',`${m+1}월 ${i}일${names.length?', '+names.join(', '):''}`);
     b.append(span('d '+(d.getDay()===0?'sun':d.getDay()===6?'sat':''),i));
     if(names.length>3)b.append(span('n','+'+(names.length-3)));
+    if(photo)b.dataset.pic=spot(photo,true);
     if(names.length){const m=span('m','');m.append(...names.map((n,i)=>span(ls[i].search(URLS)<0?'':'u',n)));b.append(m)}
     const got=(guest||{reacts}).reacts[k]; if(got){const kinds=[...new Set(got.map(x=>x.kind))]; b.append(span('r',kinds.slice(0,3).map(x=>KINDS[x]?.[0]).join(''))); b.setAttribute('aria-label',b.getAttribute('aria-label')+`, 반응 ${got.length}개`)}
     b.onclick=()=>{sel=d;undoable();grid();panel();openDay()}; $('grid').append(b); if(k===focused)b.focus({preventScroll:true});
   }
   if(!$('board').hidden)rank();
-  streak();
+  streak(); paint();
 }
 // 이름 하나는 memo 의 한 줄이다
 const lines=(k=key(sel))=>at(k).memo.split('\n').filter(l=>l.trim());
@@ -300,26 +309,30 @@ const glad=()=>{cheer=Date.now()+1300;mood='';pet();setTimeout(pet,1320)};
 $('load').innerHTML=cow('hi',{peek:1});
 $('none').insertAdjacentHTML('afterbegin',cow('zz'));
 let gone;
-const undoable=g=>{gone=g;$('undo').hidden=!g};
+// 되돌릴 수 없게 되는 때에 지운 줄의 사진도 저장소에서 지운다
+const undoable=g=>{const p=gone&&picOf(gone.line);if(p)drop(p);gone=g;$('undo').hidden=!g};
 function list(){
   pet();
   $('list').replaceChildren(...lines().map((line,i)=>{
     const li=document.createElement('li'), box=document.createElement('div'), x=document.createElement('button');
     const urls=(line.match(URLS)||[]).map(u=>/^https?:/i.test(u)?u:'https://'+u), host=u=>u.replace(/^https?:\/\/(www\.)?/i,'').split(/[/?#]/)[0];
-    const bare=line.replace(URLS,'').trim(); let tag=bare;
+    const bare=plain(line), pic=picOf(line); let tag=bare;
     if(guest)tag=bare||'이름없음'; else if(urls.length){ // 링크 줄은 이름을 그 자리에서 적고 고친다
       tag=document.createElement('input'); tag.value=bare; tag.placeholder='이름없음'; tag.autocomplete='off'; tag.enterKeyHint='done'; tag.disabled=!ready;
       tag.setAttribute('aria-label',host(urls[0])+' 링크 이름');
       tag.onchange=()=>{const l=lines(), at=l[i]===line?i:l.indexOf(line); if(!ready||at<0)return;
-        line=l[at]=[tag.value.replace(URLS,'').trim(),...line.match(URLS)].filter(Boolean).join(' '); put({memo:l.join('\n')}); undoable()};
+        line=l[at]=[plain(tag.value),...line.match(URLS),picOf(line)&&`{사진:${picOf(line)}}`].filter(Boolean).join(' '); put({memo:l.join('\n')}); undoable()};
       tag.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)$('memo').focus()};
     }
     box.append(...urls.map(u=>{
       const a=document.createElement('a'); a.href=u; a.target='_blank'; a.rel='noopener'; a.title=u; a.textContent='링크 열기';
       a.setAttribute('aria-label',host(u)+' 링크 열기'); return a}),tag);
-    x.setAttribute('aria-label','지우기: '+line); x.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>';
+    x.setAttribute('aria-label','지우기: '+(bare||'이름없음')); x.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>';
     x.onclick=()=>{if(!ready)return;const l=lines(), [line]=l.splice(i,1);put({memo:l.join('\n')});list();undoable({line,i});$('undo').focus()};
-    li.append(box,...guest?[]:[x]); return li}));
+    const cam=document.createElement('button'); cam.className='cam'; cam.setAttribute('aria-label',(bare||'이름없음')+(pic?' 사진 크게 보기':' 사진 붙이기'));
+    if(pic){const im=document.createElement('img');im.alt='';im.dataset.pic=spot(pic,true);cam.append(im);cam.onclick=()=>look2(line)}
+    else{cam.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>';cam.disabled=!ready;cam.onclick=()=>attach(line)}
+    li.append(...pic?[cam]:[],box,...guest?[]:pic?[x]:[cam,x]); return li})); paint();
   reactions();
 }
 // 달력에 펼쳐 둔 달이나 해에 이름이 몇 번 적혔는지 센다. 횟수가 같으면 같은 순위
@@ -327,7 +340,7 @@ let yearly=false;
 function rank(){
   const y=month.getFullYear(), pre=yearly?`${y}-`:key(month).slice(0,8), sum=new Map();
   for(const k of all())if(k.startsWith(pre))for(const l of lines(k)){
-    const n=l.replace(URLS,'').trim().replace(/\s+/g,' '); if(n)sum.set(n,(sum.get(n)||0)+1);
+    const n=plain(l).replace(/\s+/g,' '); if(n)sum.set(n,(sum.get(n)||0)+1);
   }
   const all=[...sum].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ko')); let place=0;
   $('byM').textContent=`${month.getMonth()+1}월`; $('byY').textContent=`${y}년`;
@@ -368,10 +381,10 @@ function closeDay(){
   grow(true); setTimeout(()=>{cover(false);$('shade').onclick=closeDay;run()>before?showRun():cell()?.focus({preventScroll:true})},calm.matches?0:160);
 }
 $('close').onclick=$('shade').onclick=closeDay;
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDay()});
-function put(change){
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('photo').open)closeDay()});
+function put(change,k=key(sel)){
   if(!ready||guest)return;
-  edits++; const {count,memo}=rec(); dirty[key(sel)]={count,memo,...change}; keep(); grid(); say('저장 중');
+  edits++; const {count,memo}=at(k); dirty[k]={count,memo,...change}; keep(); grid(); say('저장 중');
   clearTimeout(timer); timer=setTimeout(flush,500);
 }
 async function flush(){
@@ -390,12 +403,12 @@ async function flush(){
 $('form').onsubmit=e=>{
   e.preventDefault(); const t=$('memo').value.trim(); if(!t||!ready||guest)return;
   put({memo:[...lines(),t].join('\n')}); $('memo').value=''; undoable(); glad(); list(); $('list').scrollTop=1e6;
-  if(!t.replace(URLS,'').trim()&&$('shade').onclick)$('list').lastChild.querySelector('input').focus();
+  if(!plain(t)&&$('shade').onclick)$('list').lastChild.querySelector('input').focus();
 };
 // 한 줄 칸은 붙여 넣은 글의 줄바꿈을 없애 링크끼리 붙으므로 빈칸으로 바꿔 넣는다
 $('memo').onpaste=e=>{const t=e.clipboardData.getData('text'), m=e.target; if(!/[\r\n]/.test(t))return;
   e.preventDefault(); m.setRangeText(t.trim().replace(/\s*[\r\n]+\s*/g,' '),m.selectionStart,m.selectionEnd,'end')};
-$('undo').onclick=()=>{const l=lines();l.splice(gone.i,0,gone.line);put({memo:l.join('\n')});undoable();list();$('memo').focus()};
+$('undo').onclick=()=>{const l=lines();l.splice(gone.i,0,gone.line);gone=null;put({memo:l.join('\n')});undoable();list();$('memo').focus()};
 const go=n=>{month=new Date(month.getFullYear(),month.getMonth()+n,1);grid()};
 $('prev').onclick=()=>go(-1); $('next').onclick=()=>go(1); $('prevY').onclick=()=>go(-12); $('nextY').onclick=()=>go(12);
 $('now').onclick=()=>{undoable();sel=new Date();month=new Date(sel.getFullYear(),sel.getMonth(),1);grid();panel()};
@@ -429,7 +442,7 @@ grid(); panel();
 const sb=supabase.createClient('https://aemouseuuixspfqhqppx.supabase.co','sb_publishable_WGdLcBBa4vPfMVSE6MwwgA_hynDGrRy');
 const ask=async q=>{const {data,error}=await q; if(error)throw error; return data};
 const show=id=>{for(const x of['home','run','board','crew','login','get','set','load'])$(x).hidden=x!==id; if(id!=='get')$('point').hidden=true; scrollTo(0,0)};
-const WHY={no_group:'그런 초대 코드가 없습니다. 다시 확인해 주세요',too_many_groups:'그룹은 10개까지 들어갈 수 있습니다',group_full:'이 그룹은 30명이 꽉 찼습니다',
+const WHY={photo:'이 사진은 열 수 없습니다. 다른 사진으로 해 주세요',moved:'그 사이 이름이 바뀌어 사진을 붙이지 못했습니다. 다시 해 주세요',unsaved:'아직 저장 중인 것이 있습니다. 저장된 뒤 다시 눌러 주세요',no_group:'그런 초대 코드가 없습니다. 다시 확인해 주세요',too_many_groups:'그룹은 10개까지 들어갈 수 있습니다',group_full:'이 그룹은 30명이 꽉 찼습니다',
   handle:'아이디는 영어 소문자, 숫자, 밑줄로 3~20자입니다',nick:'별명은 1~12자로 적어 주세요',password:'비밀번호는 8자 이상으로, 쉬운 것은 피해 주세요',taken:'이미 있는 아이디입니다. 다른 아이디로 해 주세요',
   busy:'지금 가입이 몰립니다. 조금 뒤 다시 해 주세요',invalid_credentials:'아이디나 비밀번호가 맞지 않습니다'};
 const sorry=e=>{console.error(e);say(WHY[e?.code]||WHY[e?.message]||'연결하지 못했습니다. 잠시 뒤 다시 해 주세요',true);hush=setTimeout(say,4000,'')};
@@ -465,6 +478,44 @@ function reactions(){
         .then(()=>{g.reacts[k]=off?rest:[...rest,{kind,from_id:me.id}]; if(!g.reacts[k].length)delete g.reacts[k]; if(!off&&guest===g)glad()})
         .catch(sorry).finally(()=>{if(guest!==g)return; grid(); if(key(sel)===k){reactions();[...box.querySelectorAll('button')].find(x=>x.textContent===icon)?.focus()}})};
     return b}),...chips);
+}
+// 사진. 저장소는 잠겨 있어서 한 시간짜리 주소를 받아 보여 준다
+const bin=()=>sb.storage.from('photos'), mine=()=>ask(bin().list(me.id,{limit:1000})), shots={}; let sending=0;
+async function paint(){
+  const all=()=>[...document.querySelectorAll('[data-pic]')], put=()=>all().forEach(e=>{const u=shots[e.dataset.pic]?.url; if(u)e.tagName==='IMG'?e.src!==u&&(e.src=u):e.style.setProperty('--p',`url("${u}")`)});
+  put(); const need=[...new Set(all().map(e=>e.dataset.pic))].filter(p=>!(shots[p]?.until>Date.now())); if(!need.length)return;
+  for(const p of need)shots[p]={...shots[p],until:Date.now()+15000}; // 받는 동안과 실패한 뒤 잠깐은 다시 묻지 않는다
+  try{for(const d of await ask(bin().createSignedUrls(need,3600)))if(d.signedUrl)shots[d.path]={url:d.signedUrl,until:Date.now()+3e6}; put()}catch(e){console.error(e)}
+}
+const drop=id=>bin().remove([`${me.id}/${id}.jpg`,`${me.id}/${id}_s.jpg`]).then(({error})=>error&&console.error(error));
+// 줄여서 새로 그리므로 찍은 곳 같은 숨은 정보도 함께 떨어져 나간다
+async function shrink(im,max,q){
+  const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)), c=document.createElement('canvas'); c.width=Math.max(1,im.naturalWidth*k|0); c.height=Math.max(1,im.naturalHeight*k|0);
+  const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q)); if(!b)throw Error('photo'); return b;
+}
+function attach(line){
+  const k=key(sel), f=document.createElement('input'); f.type='file'; f.accept='image/*';
+  f.onchange=async()=>{const file=f.files[0]; if(!file)return; sending++; say('사진 올리는 중');
+    const id=crypto.randomUUID(), src=URL.createObjectURL(file), im=new Image; let up=false;
+    try{im.src=src; await im.decode().catch(()=>{throw Error('photo')});
+      const [big,small]=await Promise.all([shrink(im,1280,.8),shrink(im,240,.75)]), o={contentType:'image/jpeg',cacheControl:'31536000'};
+      up=true; await Promise.all([ask(bin().upload(`${me.id}/${id}.jpg`,big,o)),ask(bin().upload(`${me.id}/${id}_s.jpg`,small,o))]);
+      const l=guest?[]:lines(k), at=l.indexOf(line); if(at<0)throw Error('moved');
+      l[at]=line+` {사진:${id}}`; put({memo:l.join('\n')},k); if(key(sel)===k){undoable();list();glad()}
+    }catch(e){if(up)drop(id); sorry(e)}finally{sending--;URL.revokeObjectURL(src)}};
+  f.click();
+}
+function look2(line){
+  const id=picOf(line), im=$('big'), k=key(sel), p=spot(id); im.removeAttribute('src'); im.dataset.pic=p; im.alt=(plain(line)||'이름없음')+' 사진'; $('unpic').hidden=!!guest;
+  $('unpic').onclick=()=>{if(!confirm('이 사진을 지울까요? 이름은 그대로 남습니다.'))return; const l=lines(k), at=l.indexOf(line); if(at>=0){l[at]=line.replace(PIC,'');put({memo:l.join('\n')},k);drop(id)} $('photo').close();list()};
+  $('photo').showModal(); paint();
+}
+$('photo').onclick=e=>{if(e.target===$('photo')||e.target===$('big'))$('photo').close()}; $('unview').onclick=()=>$('photo').close();
+// 이름과 이어지지 않은 채 하루 넘게 남은 사진은 치운다
+async function sweep(){
+  const used=new Set(Object.values({...server,...dirty}).flatMap(r=>r.memo.split('\n').map(picOf))), old=(await mine()).filter(f=>!used.has(f.name.slice(0,36))&&Date.parse(f.created_at)<Date.now()-864e5);
+  if(old.length)await ask(bin().remove(old.map(f=>me.id+'/'+f.name)));
 }
 // 다른 기기에서 적은 것과 새 반응을 받아 온다. 받는 사이 내가 고쳤으면 버린다
 let pulling=false;
@@ -521,25 +572,28 @@ const VER=document.querySelector('meta[name=version]').content; $('ver').textCon
 async function renew(){
   const r=await fetch(location.pathname,{cache:'reload'}), v=r.ok&&/name="version" content="([\d.-]+)"/.exec(await r.text())?.[1]; if(!v)throw Error('version');
   if(v<=VER)return false;
-  await flush(); say('새 버전으로 바꾸는 중'); location.reload(); return true;
+  await flush(); if(Object.keys(dirty).length||sending)throw Error('unsaved'); say('새 버전으로 바꾸는 중'); try{sessionStorage.setItem('kkulleong-new',news||' ')}catch{} location.reload(); return true;
 }
 $('renew').onclick=()=>act($('renew'),async()=>{say('새 버전이 있는지 보는 중'); if(!await renew())done('이미 최신 버전입니다')});
-// 달력이나 로그인 화면에서 아무것도 안 적고 있을 때만 저절로 바꾼다
-const idle=()=>!Object.keys(dirty).length&&(!$('home').hidden?!guest&&!card.classList.contains('open'):!$('login').hidden&&!$('enterB').disabled&&!['lid','lpw','lnick'].some(i=>$(i).value));
-let looking=false;
+// 새 버전이 나오면 알린다. 맥 앱과 로그인 화면은 아무것도 안 적고 있을 때 저절로 바꾸고, 폰은 단추를 누르면 바꾼다
+const idle=()=>!sending&&!Object.keys(dirty).length&&(!$('home').hidden?!guest&&!card.classList.contains('open'):!$('login').hidden&&!$('enterB').disabled&&!['lid','lpw','lnick'].some(i=>$(i).value));
+let looking=false, news='';
 async function auto(){
-  if(looking||document.hidden||!idle())return; looking=true;
-  try{const r=await fetch('version.txt',{cache:'no-store'}); if(r.ok&&(await r.text()).trim()>VER&&idle())await renew()}
+  if(looking||document.hidden)return; looking=true;
+  try{const r=await fetch('version.txt',{cache:'no-store'}), [v,note='']=r.ok?(await r.text()).trim().split('\n'):[''];
+    if(v>VER){news=note; $('fresh').hidden=false; $('what').textContent=note; $('gear').classList.add('dot'); $('gear').setAttribute('aria-label','설정, 새 버전 있음'); $('ver').textContent=`새 버전이 있습니다${note?': '+note:''}`; $('renew').textContent='업데이트하기';
+      if((inApp&&/Mac/.test(navigator.userAgent)&&!navigator.maxTouchPoints||!$('login').hidden)&&idle())await renew()}}
   catch(e){console.error(e)}finally{looking=false}
 }
+$('now2').onclick=()=>act($('now2'),async()=>{if(!await renew())done('새 버전이 퍼지는 중입니다. 몇 분 뒤 다시 눌러 주세요')});
 setInterval(auto,60000); document.addEventListener('visibilitychange',auto);
 $('here').onclick=()=>getApp();
 $('out').onclick=()=>act($('out'),async()=>{await flush();
   if(Object.keys(dirty).length&&!confirm('아직 저장하지 못한 기록이 있습니다. 이 기기에서 다시 로그인하면 이어서 저장합니다. 로그아웃할까요?'))return;
   await sb.auth.signOut({scope:'local'});location.reload()});
-$('bye').onclick=()=>{const t=prompt(`탈퇴하면 내 기록과 반응이 모두 지워지고 되돌릴 수 없습니다.\n탈퇴하려면 내 아이디 ${me.handle} 를 적어 주세요.`);if(t===null)return;
+$('bye').onclick=()=>{const t=prompt(`탈퇴하면 내 기록과 사진, 반응이 모두 지워지고 되돌릴 수 없습니다.\n탈퇴하려면 내 아이디 ${me.handle} 를 적어 주세요.`);if(t===null)return;
   if(t.trim().toLowerCase()!==me.handle){done('아이디가 달라서 탈퇴하지 않았습니다');return}
-  act($('bye'),async()=>{await ask(sb.rpc('delete_me'));dirty={};try{localStorage.removeItem(KEY)}catch{}await sb.auth.signOut({scope:'local'});location.reload()})};
+  act($('bye'),async()=>{for(let f;(f=await mine()).length;)await ask(bin().remove(f.map(x=>me.id+'/'+x.name))); await ask(sb.rpc('delete_me'));dirty={};try{localStorage.removeItem(KEY)}catch{}await sb.auth.signOut({scope:'local'});location.reload()})};
 
 // 초대 링크로 오면 로그인한 뒤 코드가 채워진 화면을 연다. 들어가기는 본인이 누른다
 const invite=/^#g=([a-z0-9]{8})$/i.exec(location.hash)?.[1];
@@ -596,6 +650,8 @@ async function start(){
   save=(k,r)=>ask(r.memo.trim()?sb.from('days').upsert({user_id:id,day:k,memo:r.memo}):sb.from('days').delete().match({user_id:id,day:k}));
   ready=true; for(const i of['memo','add'])$(i).disabled=false;
   say(''); show('home'); grid(); panel(); if(Object.keys(dirty).length)flush();
+  sweep().catch(console.error); auto();
+  try{const n=sessionStorage.getItem('kkulleong-new'); if(n){sessionStorage.removeItem('kkulleong-new');say('새 버전으로 바뀌었습니다'+(n.trim()?': '+n:''));hush=setTimeout(say,5000,'')}}catch{}
   if(invite){history.replaceState(null,'',location.pathname);await crew('');$('jcode').value=invite.toUpperCase();show('crew')}
 }
 const boot=()=>start().catch(e=>{console.error(e);say('연결하지 못했습니다. 다시 연결하는 중입니다',true);setTimeout(boot,5000)});
