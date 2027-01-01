@@ -89,6 +89,7 @@ h2{font-size:52px;line-height:1;margin:0}h2 small{font-size:17px;color:var(--dim
 #people .go{flex:1;display:flex;align-items:center;gap:12px;min-height:76px;padding:8px 8px 8px 14px;text-align:left;border-radius:28px}#people .go svg{width:72px;height:52px;flex:none}#people span{display:grid;overflow-wrap:anywhere;font-size:19px;line-height:1.3}#people small{font-size:14px;color:var(--dim)}
 .page form{display:flex;gap:8px;flex-wrap:wrap}.page input{flex:1 1 170px;height:52px;padding:0 18px;background:var(--field);border:1px solid var(--line);border-radius:26px}.page input::placeholder{color:var(--dim)}
 .big{height:52px;padding:0 22px;border-radius:26px;background:var(--pop);color:#1b1a18}.thin{height:46px;padding:0 18px;border-radius:23px;border:1px solid var(--line);font-size:15px}.page .thin{justify-self:start}.acts{display:flex;flex-wrap:wrap;gap:8px}
+#get{max-width:400px;text-align:center;padding-top:max(24px,7dvh)}#get h1{margin:0}#get .pic svg{width:190px;height:136px}#get .big,#get .thin{justify-self:center}#steps{list-style:none;counter-reset:n;margin:6px 0;padding:0;display:grid;gap:8px;text-align:left}#steps li{counter-increment:n;display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 18px 10px 12px;border-radius:30px;background:var(--field);word-break:keep-all;line-height:1.35}#steps li::before{content:counter(n);flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--pop);color:#1b1a18}#steps svg{flex:none;width:26px;height:26px;margin-left:auto;fill:none;stroke:var(--pop);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #login{max-width:400px;text-align:center;padding-top:max(24px,9dvh)}#login h1{margin:0}#login form{flex-direction:column}#login input{flex:none}#login .thin{justify-self:center}#face svg{width:190px;height:136px}
 #state{position:fixed;z-index:3;left:50%;bottom:18px;translate:-50%;width:max-content;max-width:calc(100% - 28px);margin:0;padding:8px 18px;border-radius:22px;background:var(--ink);color:#1b1a18;font-size:15px;pointer-events:none}#state:empty{display:none}#state.bad{background:var(--sun)}
 :disabled{opacity:.5;cursor:default}
@@ -115,7 +116,8 @@ header>div,main{max-width:none}main{padding:12px 24px 14px}#grid{grid-template-r
 <main id="login" class="page" hidden><div id="face"></div><h1>꿀렁카우</h1><p id="hello"></p>
 <form id="enter"><input id="lid" aria-label="아이디" placeholder="아이디 (영어 소문자·숫자)" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required>
 <input id="lpw" type="password" aria-label="비밀번호" placeholder="비밀번호 (8자 이상)" minlength="8" required><input id="lnick" aria-label="별명" placeholder="별명 (친구에게 보입니다)" maxlength="12" autocomplete="nickname">
-<p id="lost">비밀번호를 잊으면 되찾을 수 없으니 꼭 적어 두세요.</p><button class="big" id="enterB"></button></form><button class="thin" id="flip"></button></main>
+<p id="lost">비밀번호를 잊으면 되찾을 수 없으니 꼭 적어 두세요.</p><button class="big" id="enterB"></button></form><button class="thin" id="flip"></button><button class="thin" id="how">앱으로 설치하기</button></main>
+<main id="get" class="page" hidden><div class="pic"></div><h1>꿀렁카우</h1><p id="why"></p><button class="big" id="put" hidden>앱 설치하기</button><ol id="steps"></ol><button class="thin" id="skip">설치하지 않고 쓰기</button></main>
 <div id="crew" hidden><header><div><button id="backC" class="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>달력</button><div class="row"><h1>그룹</h1></div></div></header>
 <div class="page"><div id="tabs"></div>
 <div id="room" class="page" style="padding:0;margin:0;width:100%"><ul id="people"></ul><div class="acts"><button class="big" id="call">친구 초대하기</button><button class="thin" id="quit">그룹 나가기</button></div><p id="code"></p></div>
@@ -414,7 +416,7 @@ grid(); panel();
 // 여기부터 계정, 그룹, 방문, 반응. 누가 무엇을 볼 수 있는지는 서버 규칙이 막는다. 아래 열쇠는 공개용이다
 const sb=supabase.createClient('https://aemouseuuixspfqhqppx.supabase.co','sb_publishable_WGdLcBBa4vPfMVSE6MwwgA_hynDGrRy');
 const ask=async q=>{const {data,error}=await q; if(error)throw error; return data};
-const show=id=>{for(const x of['home','run','board','crew','login'])$(x).hidden=x!==id; scrollTo(0,0)};
+const show=id=>{for(const x of['home','run','board','crew','login','get'])$(x).hidden=x!==id; scrollTo(0,0)};
 const WHY={no_group:'그런 초대 코드가 없습니다. 다시 확인해 주세요',too_many_groups:'그룹은 10개까지 들어갈 수 있습니다',group_full:'이 그룹은 30명이 꽉 찼습니다',
   handle:'아이디는 영어 소문자, 숫자, 밑줄로 3~20자입니다',nick:'별명은 1~12자로 적어 주세요',password:'비밀번호는 8자 이상으로, 쉬운 것은 피해 주세요',taken:'이미 있는 아이디입니다. 다른 아이디로 해 주세요',
   busy:'지금 가입이 몰립니다. 조금 뒤 다시 해 주세요',invalid_credentials:'아이디나 비밀번호가 맞지 않습니다'};
@@ -521,7 +523,28 @@ $('enter').onsubmit=e=>{e.preventDefault();act($('enterB'),async()=>{
     if(error)throw {code:(await error.context?.json?.().catch(()=>null))?.error,message:error.message}}
   await ask(sb.auth.signInWithPassword({email:handle+'@kkulleong.invalid',password})); $('lpw').value=''; fresh=false; gate();
   await start()})};
+// QR 을 찍으면 #app 으로 온다. 단추 설치는 크롬 계열만 되고 아이폰은 홈 화면에 추가하는 길뿐이다
+const inApp=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+let offer=null, later=inApp||location.hash!=='#app';
+function getApp(){
+  const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||/Mac/.test(ua)&&navigator.maxTouchPoints>1, mac=!ios&&/Mac/.test(ua), box='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
+  // 카카오톡 같은 앱 안의 창에는 설치 메뉴가 없다
+  const inside=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(|Line\//i.test(ua);
+  $('put').hidden=!offer; $('steps').hidden=!!offer;
+  $('why').textContent=offer?'아래 단추를 누르면 바로 설치됩니다.':inside?`이 창에서는 설치할 수 없습니다. ${ios?'사파리':'크롬'}로 열어 주세요.`:'이 순서로 누르면 앱이 됩니다.';
+  $('steps').innerHTML=(inside?[`메뉴에서 「${ios?'Safari로':'다른 브라우저로'} 열기」 누르기`,'새로 열린 창에서 이 화면 따라 하기']
+    :ios?['공유 단추 누르기. 안 보이면 점 세 개(⋯) 안에 있습니다'+box,'아래로 내려 「홈 화면에 추가」 누르기','오른쪽 위 「추가」 누르기','홈 화면의 젖소를 눌러 열기']
+    :mac?['사파리로 이 주소 열기','화면 맨 위 메뉴에서 파일, 「Dock에 추가」 누르기','Dock의 젖소를 눌러 열기']
+    :['브라우저 메뉴(점 세 개) 누르기','「홈 화면에 추가」나 「앱 설치」 누르기','홈 화면의 젖소를 눌러 열기']).map(t=>`<li>${t}</li>`).join('');
+  show('get'); say('');
+}
+document.querySelector('#get .pic').innerHTML=cow('joy',{peek:1}); $('how').hidden=inApp; $('how').onclick=getApp;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;if(!$('get').hidden)getApp()});
+addEventListener('appinstalled',()=>{offer=null;$('put').hidden=true;$('steps').hidden=true;$('why').textContent='설치했습니다. 홈 화면의 젖소를 눌러 여세요.'});
+$('put').onclick=()=>act($('put'),async()=>{const e=offer;if(!e)return;e.prompt();offer=null;if((await e.userChoice).outcome!=='accepted')getApp()});
+$('skip').onclick=()=>{later=true;if(location.hash==='#app')history.replaceState(null,'',location.pathname);say('불러오는 중');boot()};
 async function start(){
+  if(!later)return getApp();
   const {session}=await ask(sb.auth.getSession());
   if(!session){gate();show('login');return say('')}
   const id=session.user.id; say('불러오는 중');
