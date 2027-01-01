@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <!-- 정해 둔 곳 말고는 코드를 받지도, 자료를 보내지도 못한다. sha256 은 올리기.sh 가 채운다 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vv+t2cYhk7DuskJ9Ttk5KMAPOVm19g1Y8q++0/hqqTE=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com https://aemouseuuixspfqhqppx.supabase.co; connect-src 'self' https://aemouseuuixspfqhqppx.supabase.co; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-agjgDih9GCj87LsMWOOTbCbMFkrUsiLJIEFchAXWpXU=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com https://aemouseuuixspfqhqppx.supabase.co; connect-src 'self' https://aemouseuuixspfqhqppx.supabase.co; worker-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'"><meta name="referrer" content="no-referrer">
 <title>꿀렁카우</title>
 <meta name="description" content="날마다 이름을 적고, 친구와 그룹을 만들어 서로의 캘린더에 놀러 가는 달력">
-<meta name="version" content="2027.01.01-2256"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
+<meta name="version" content="2027.01.01-2303"><meta name="robots" content="noindex"><meta name="theme-color" content="#202126">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="꿀렁카우">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
@@ -165,6 +165,7 @@ header>div,main{max-width:none}main{padding:12px 24px 14px}#grid{grid-template-r
 <div id="set" hidden><header><div><button id="backS" class="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg><span id="backT">달력</span></button><div class="row"><h1>설정</h1></div></div></header>
 <div class="page"><h2 id="dressH">내 꿀렁카우</h2><div id="mine" class="live"></div><div id="dress"></div>
 <h2>테마</h2><div id="themes"></div>
+<h2>내 캘린더 저장</h2><p id="inPhone"></p><p>인터넷이 없어도 이 기기에서 내 캘린더를 보고 적을 수 있습니다. 적은 것은 연결되면 서버에도 저장됩니다. 로그아웃하면 이 기기에서 지워집니다.</p>
 <h2>채팅 알림</h2><div class="bell"><p></p><button class="thin"></button></div>
 <h2>설치 QR</h2><p>휴대폰 카메라로 찍으면 누구나 꿀렁카우를 설치할 수 있습니다.</p><img id="qr" src="qr.png" width="240" height="240" alt="꿀렁카우 설치 화면으로 가는 QR 코드"><div class="acts"><button class="thin" id="send">설치 링크 보내기</button><button class="thin" id="here">이 기기에 설치하기</button></div>
 <h2>업데이트</h2><p id="ver"></p><button class="big" id="renew" style="justify-self:start">업데이트 확인하기</button>
@@ -188,6 +189,13 @@ const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 // guest 는 놀러 간 친구의 캘린더. 비어 있으면 내 것을 본다
 let KEY='', me, guest=null, reacts={}, edits=0, save, server={}, dirty={}, ready=false, busy=false, timer=0;
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(dirty))}catch{}};
+// 내 캘린더는 이 기기에도 한 벌 둔다. 인터넷이 없어도 열리고, 서버에서 사라져도 되살린다. 남의 것은 두지 않는다
+const MINE='kkulleong-mine', own=()=>{try{return JSON.parse(localStorage.getItem(MINE))}catch{return null}}, full=o=>Object.values(o).filter(r=>(r.memo??r).trim()).length;
+function store(){
+  const days={}; for(const k in server)if(server[k].memo.trim())days[k]=server[k].memo;
+  try{localStorage.setItem(MINE,JSON.stringify({me:{id:me.id,handle:me.handle,nick:me.nick,look:me.look},days,at:Date.now()}))}catch(e){console.error(e)} tellMine();
+}
+const tellMine=()=>{const o=own(); $('inPhone').textContent=o?`내 기록 ${full(o.days)}일이 이 기기에 저장되어 있습니다. ${new Date(o.at).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})}에 맞췄습니다.`:'아직 이 기기에 저장된 기록이 없습니다.'};
 let sel=new Date(), month=new Date(sel.getFullYear(),sel.getMonth(),1);
 const at=k=>(guest?guest.days[k]:dirty[k]||server[k])||{count:0,memo:''}, all=()=>guest?Object.keys(guest.days):[...new Set([...Object.keys(server),...Object.keys(dirty)])], rec=()=>at(key(sel));
 let hush=0;
@@ -516,7 +524,7 @@ async function flush(){
   clearTimeout(timer); if(busy||!ready||!Object.keys(dirty).length)return; busy=true;
   try{
     for(let k;k=Object.keys(dirty)[0];){
-      const r=dirty[k]; await save(k,r); server[k]=r;
+      const r=dirty[k]; await save(k,r); server[k]=r; store();
       if(dirty[k]===r)delete dirty[k]; keep();
     }
     say('저장됨');
@@ -565,6 +573,7 @@ grid(); panel();
 
 // 여기부터 계정, 그룹, 방문, 반응. 누가 무엇을 볼 수 있는지는 서버 규칙이 막는다. 아래 열쇠는 공개용이다
 const sb=supabase.createClient('https://aemouseuuixspfqhqppx.supabase.co','sb_publishable_WGdLcBBa4vPfMVSE6MwwgA_hynDGrRy');
+const forget=()=>{try{localStorage.removeItem(MINE)}catch{}};
 // sw.js 가 폰에 담아 둔 사진
 const wipe=async()=>{try{await caches.delete('pics')}catch{}};
 const ask=async q=>{const {data,error}=await q; if(error)throw error; return data};
@@ -655,8 +664,8 @@ async function sweep(){
 let pulling=false;
 async function pull(){
   if(!ready||pulling||busy||Object.keys(dirty).length)return; pulling=true; const was=edits;
-  try{const [d,m]=await Promise.all([days(me.id),marks(me.id)]); await learn(m); if(was!==edits)return;
-    server=d; reacts=m; if(!guest){grid();if(!document.activeElement?.matches('#list input'))panel()}}
+  try{const [d,m]=await Promise.all([days(me.id),marks(me.id)]); await learn(m); if(was!==edits||!full(d)&&full(server))return;
+    server=d; reacts=m; store(); if(!guest){grid();if(!document.activeElement?.matches('#list input'))panel()}}
   catch(e){console.error(e)}finally{pulling=false}
 }
 setInterval(()=>{if(!document.hidden){pull();knocks().catch(console.error)}},120000);
@@ -789,7 +798,7 @@ async function bellOn(){
 async function bellOff(){const s=await sheet(); if(s){await ask(sb.from('pushes').delete().eq('endpoint',s.endpoint));await s.unsubscribe()} belled=false; drawBell()}
 // 같은 기기에서 계정을 바꿔도 지금 계정의 알림이 오도록 켤 때마다 다시 알린다
 async function bellStart(){
-  drawBell(); if(!canBell)return; worker=await navigator.serviceWorker.register('sw.js');
+  drawBell(); if(!('serviceWorker' in navigator))return; worker=await navigator.serviceWorker.register('sw.js'); if(!canBell)return;
   const s=await sheet(); if(s&&Notification.permission==='granted'){await tellBell(s);belled=true;drawBell()}
 }
 // 알림으로 갈 채팅방. 켜지는 중이면 기억해 두었다가 start 가 연다
@@ -877,7 +886,7 @@ function dress(keep){
 }
 $('dressB').onclick=()=>{$('gear').click()};
 $('dressR').onclick=()=>{$('gear').click();$('backT').textContent='꿀렁카우'};
-$('gear').onclick=()=>{$('backT').textContent='달력';dress();$('nick').value=me?.nick||'';$('here').hidden=inApp;show('set');$('backS').focus()};
+$('gear').onclick=()=>{tellMine();$('backT').textContent='달력';dress();$('nick').value=me?.nick||'';$('here').hidden=inApp;show('set');$('backS').focus()};
 $('backS').onclick=()=>{if($('backT').textContent!=='달력'){show('run');return $('dressR').focus()}show('home');$('gear').focus({preventScroll:true})};
 const pass=async(text,url,t)=>{if(navigator.share)return navigator.share({text,url}).catch(e=>{if(e.name!=='AbortError')throw e});
   await navigator.clipboard.writeText(text+'\n'+url); done(t)};
@@ -906,12 +915,12 @@ setInterval(auto,60000); document.addEventListener('visibilitychange',auto);
 $('here').onclick=()=>getApp();
 $('out').onclick=()=>act($('out'),async()=>{await flush();
   if(Object.keys(dirty).length&&!confirm('아직 저장하지 못한 기록이 있습니다. 이 기기에서 다시 로그인하면 이어서 저장합니다. 로그아웃할까요?'))return;
-  await bellOff().catch(console.error); await wipe();await sb.auth.signOut({scope:'local'});location.reload()});
+  await bellOff().catch(console.error); forget(); await wipe();await sb.auth.signOut({scope:'local'});location.reload()});
 $('bye').onclick=()=>{const t=prompt(`탈퇴하면 내 기록과 사진, 반응, 그룹에 쓴 글과 올린 사진이 모두 지워지고 백업에서도 사라져 되돌릴 수 없습니다.\n탈퇴하려면 내 아이디 ${me.handle} 를 적어 주세요.`);if(t===null)return;
   if(t.trim().toLowerCase()!==me.handle){done('아이디가 달라서 탈퇴하지 않았습니다');return}
   act($('bye'),async()=>{for(let f;(f=await mine()).length;)await ask(bin().remove(f.map(x=>me.id+'/'+x.name))); for(const g of await ask(sb.from('groups').select('id')))if(await alone(g.id))await empty(g.id);
     for(let f;(f=await ask(sb.from('files').select('id,group_id').eq('user_id',me.id).limit(400))).length;){await ask(sbin().remove(f.flatMap(x=>[pathOf(x)+'.jpg',pathOf(x)+'_s.jpg'])));await ask(sb.from('files').delete().in('id',f.map(x=>x.id)))}
-    await bellOff().catch(console.error); await ask(sb.rpc('delete_me'));dirty={};try{localStorage.removeItem(KEY)}catch{}await wipe();await sb.auth.signOut({scope:'local'});location.reload()})};
+    await bellOff().catch(console.error); await ask(sb.rpc('delete_me'));dirty={};try{localStorage.removeItem(KEY)}catch{}forget();await wipe();await sb.auth.signOut({scope:'local'});location.reload()})};
 
 // 초대 링크로 오면 로그인한 뒤 코드가 채워진 화면을 연다. 들어가기는 본인이 누른다
 if(goal)history.replaceState(null,'',location.pathname);
@@ -957,24 +966,42 @@ $('put').onclick=()=>act($('put'),async()=>{
   const e=offer; if(!e){guided=true;return getApp()}
   e.prompt(); offer=null; if((await e.userChoice).outcome!=='accepted')getApp()});
 $('skip').onclick=()=>{later=true;if(location.hash==='#app')history.replaceState(null,'',location.pathname);say('불러오는 중');boot()};
+// 내 캘린더를 적을 수 있게 연다
+function unlock(p){
+  me=p; keepLook(); KEY='kkulleong-unsaved:'+p.id;
+  save=(k,r)=>ask(r.memo.trim()?sb.from('days').upsert({user_id:p.id,day:k,memo:r.memo}):sb.from('days').delete().match({user_id:p.id,day:k}));
+  ready=true; for(const i of['memo','add'])$(i).disabled=false;
+}
+const unsent=()=>{try{dirty=JSON.parse(localStorage.getItem(KEY))||{}}catch{dirty={}}};
+// 서버를 기다리지 않고 이 기기에 둔 것을 먼저 연다. 로그인한 흔적이 있을 때만 연다
+function openMine(){
+  const o=own(); try{if(!o||!localStorage.getItem('sb-aemouseuuixspfqhqppx-auth-token'))return}catch{return}
+  unlock(o.me); unsent(); server=Object.fromEntries(Object.entries(o.days).map(([k,memo])=>[k,{count:0,memo}])); grid(); panel(); if(!goal){say('');show('home')}
+}
+let cut=false;
 async function start(){
   if(!later)return getApp();
-  const {session}=await ask(sb.auth.getSession());
-  if(!session){gate();show('login');return say('')}
-  const id=session.user.id; say('불러오는 중');
-  const [p,d,m]=await Promise.all([ask(sb.from('profiles').select('id,handle,nick,look').eq('id',id).maybeSingle()),days(id),marks(id)]);
-  if(!p){await wipe();await sb.auth.signOut({scope:'local'});gate();show('login');return say('없어진 계정입니다. 새로 가입해 주세요',true)}
-  await learn(m); me=p; keepLook(); server=d; reacts=m; KEY='kkulleong-unsaved:'+id;
-  try{dirty=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
-  save=(k,r)=>ask(r.memo.trim()?sb.from('days').upsert({user_id:id,day:k,memo:r.memo}):sb.from('days').delete().match({user_id:id,day:k}));
-  ready=true; for(const i of['memo','add'])$(i).disabled=false;
-  say(''); if(!goal)show('home'); grid(); panel(); if(Object.keys(dirty).length)flush();
-  sweep().catch(console.error); knocks().catch(console.error); auto(); bellStart().catch(console.error);
+  const was=edits, {session}=await ask(sb.auth.getSession());
+  if(!session){ready=false;me=null;server={};dirty={};gate();show('login');return say('')}
+  const id=session.user.id; if(!me)say('불러오는 중');
+  const [p,d,m]=await Promise.all([ask(sb.from('profiles').select('id,handle,nick,look').eq('id',id).maybeSingle()),days(id),marks(id)]), o=own();
+  if(!p){ready=false;me=null;server={};dirty={};await wipe();await sb.auth.signOut({scope:'local'});gate();show('login');return say(o&&full(o.days)?'없어진 계정입니다. 같은 아이디로 다시 가입하면 이 기기에 남은 기록을 되살립니다':'없어진 계정입니다. 새로 가입해 주세요',true)}
+  await learn(m); const first=me?.id!==id, moved=!first&&(was!==edits||busy); unlock(p); if(first)unsent();
+  // 받는 사이 내가 고쳤으면 받은 것을 버리고 다음 번에 맞춘다
+  if(!moved){
+    server=d; reacts=m; const n=o?.me.handle===p.handle&&!full(d)?full(o.days):0;
+    if(n&&confirm(`서버에 내 기록이 없습니다. 이 기기에 저장된 ${n}일을 되살릴까요? 취소하면 이 기기에서도 지워집니다.`)){for(const k in o.days)dirty[k]??={count:0,memo:o.days[k]}; keep()} else store();
+    sweep().catch(console.error);
+  }
+  if(first||cut)say(''); cut=false; if(!goal&&(first||!$('load').hidden))show('home'); if(!guest){grid();if(!document.activeElement?.matches('#list input'))panel()} if(Object.keys(dirty).length)flush();
+  navigator.storage?.persist?.().catch(console.error); knocks().catch(console.error); auto(); bellStart().catch(console.error);
   try{const n=sessionStorage.getItem('kkulleong-new'); if(n){sessionStorage.removeItem('kkulleong-new');say('새 버전으로 바뀌었습니다'+(n.trim()?': '+n:''));hush=setTimeout(say,5000,'')}}catch{}
   if(goal)await goTalk(goal).catch(e=>{goal=null;show('home');sorry(e)});
   if(invite){history.replaceState(null,'',location.pathname);await crew('');$('jcode').value=invite.toUpperCase();show('crew')}
 }
-const boot=()=>start().catch(e=>{console.error(e);say('연결하지 못했습니다. 다시 연결하는 중입니다',true);setTimeout(boot,5000)});
+const boot=()=>{if(later&&!me)openMine(); return start().catch(e=>{console.error(e); setTimeout(boot,5000);
+  if(!me)return say('연결하지 못했습니다. 다시 연결하는 중입니다',true);
+  if(!$('load').hidden)show('home'); if(!cut){cut=true;say('인터넷이 안 되어 이 기기에 저장된 캘린더를 열었습니다',true);hush=setTimeout(say,5000,'')}})};
 boot();
 }
 </script></body></html>

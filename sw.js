@@ -1,5 +1,8 @@
-// 채팅 알림과 한 번 받은 사진만 맡는다. 화면 파일은 붙잡아 두지 않는다
-addEventListener('install',()=>skipWaiting());
+// 채팅 알림, 한 번 받은 사진, 인터넷이 없을 때 쓸 화면을 맡는다
+const CSS='https://fonts.googleapis.com/css2?family=Jua&display=swap', HOME=new URL('./',registration.scope).href;
+const hold=async(k,u=k)=>{const r=await fetch(u,{mode:'cors',credentials:'omit',cache:k===HOME?'no-cache':'default'}); if(!r.ok)throw Error(r.status+' '+k); const c=await caches.open('app'); await c.put(k,r.clone()); return r};
+// 화면이 쓰는 코드의 주소는 화면 글에서 찾는다
+addEventListener('install',e=>{skipWaiting();e.waitUntil((async()=>{const t=await(await hold(HOME)).text(), lib=/<script src="([^"]+)"/.exec(t)?.[1]; await Promise.all([lib&&hold(lib),hold(CSS)])})().catch(console.error))});
 addEventListener('activate',e=>e.waitUntil(clients.claim()));
 const wins=()=>clients.matchAll({type:'window',includeUncontrolled:true});
 const chat=g=>new URL('./#chat='+g,registration.scope).href;
@@ -26,3 +29,10 @@ addEventListener('fetch',e=>{const u=new URL(e.request.url); if(e.request.method
   e.respondWith((async()=>{const k=u.origin+u.pathname, c=await caches.open('pics').catch(()=>null), had=await c?.match(k); if(had)return had;
     const r=await fetch(u.href,{mode:'cors',credentials:'omit'}); if(r.ok&&c)e.waitUntil(c.put(k,r.clone()).then(async()=>{const ks=await c.keys(); if(ks.length>600)await Promise.all(ks.slice(0,100).map(x=>c.delete(x)))}).catch(console.error));
     return r})())});
+// 화면은 늘 새것을 먼저 받고, 인터넷이 없거나 5초 넘게 걸릴 때만 담아 둔 것을 연다
+addEventListener('fetch',e=>{const q=e.request, u=new URL(q.url), page=q.mode==='navigate'&&u.origin+u.pathname===HOME; if(q.method!=='GET')return;
+  if(page||q.url===CSS){const got=hold(page?HOME:CSS,q.url.split('#')[0]); e.waitUntil(got.catch(()=>{}));
+    e.respondWith((async()=>{const had=await caches.match(page?HOME:CSS); if(!had)return got.catch(()=>fetch(q));
+      return Promise.race([got.catch(()=>had),new Promise(r=>setTimeout(r,5000,had))])})())}
+  else if(u.host==='cdn.jsdelivr.net'||u.host==='fonts.gstatic.com')e.respondWith((async()=>await caches.match(q.url)||hold(q.url).catch(()=>fetch(q)))());
+});
